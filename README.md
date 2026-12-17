@@ -2,7 +2,7 @@
 
 Wasool is an AI-powered financial intelligence system for SMEs.
 
-Phase 3 (current): Phase 2 authenticated financial intelligence APIs + a FastAPI-served frontend web app (vanilla HTML/CSS/JS) for dashboard, customers, suppliers, timeline/relationships, reports, and an "Intelligence coming soon" placeholder. AI reasoning (Groq/Hindsight) is intentionally not connected in this phase.
+Phase 4+5 (current): Phase 3 web app + Hindsight persistent memory (per-business bank, idempotent sync) + Groq-powered financial intelligence agent. The Intelligence page is a working chat workspace backed by real structured SQLite data and Hindsight memory retrieval (when configured). AI drafts/recommendations require human review.
 
 ## Local setup (Windows / PowerShell)
 
@@ -18,6 +18,13 @@ Minimum required env vars for app startup:
 - `DATABASE_URL` (optional; defaults to local SQLite)
 
 External API vars (`GROQ_API_KEY`, `GROQ_MODEL`, `HINDSIGHT_API_KEY`) are validated when AI/memory workflows are used (Phase 5+), not for DB-only Phase 2 flows.
+
+## Phase 4/5 behavior
+
+- **Hindsight memory**: one bank per business (`wasool-business-{business_id}`), derived from authenticated business context only.
+- **Sync**: `POST /api/agent/memory/sync` retains meaningful financial records (invoices, payments, disputes, deliveries, meaningful events, repeated-charge patterns) into Hindsight and tracks idempotent sync state in SQLite (`memory_sync_records`). No full DB dump.
+- **Agent**: `POST /api/agent/chat` uses Groq tool-calling with controlled, tenant-scoped tools over structured SQLite data and Hindsight recall. SQLite remains authoritative for balances/status calculations.
+- **Safety**: AI output is evidence-backed and labels facts vs patterns/dependencies/recommendations. Drafts are never auto-sent and no financial records are mutated by chat.
 
 ## Run
 

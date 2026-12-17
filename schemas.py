@@ -213,3 +213,28 @@ class DeliveryOutcomeCreate(BaseModel):
     notes: str | None = None
     occurred_at: datetime | None = None
     evidence_source_ref: str | None = None
+
+
+class AgentChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=4000)
+
+
+class AgentEvidence(BaseModel):
+    label: str
+    entity_type: str | None = None
+    entity_id: int | None = None
+    reference: str | None = None
+    amount_paise: int | None = None
+    date: str | None = None
+    confidence: str | None = None
+    detail: str | None = None
+
+
+class AgentChatResponse(BaseModel):
+    ok: bool = True
+    answer: str
+    evidence: list[AgentEvidence] = Field(default_factory=list)
+    tools_used: list[str] = Field(default_factory=list)
+    memories_used: list[dict] = Field(default_factory=list)
+    service_status: dict
+    warnings: list[str] = Field(default_factory=list)

@@ -1,5 +1,6 @@
 ﻿from __future__ import annotations
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
@@ -8,6 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 from sqlalchemy.orm import Session
 
+from agent_service import WasoolAgentService
 from auth import (
     authenticate_user,
     clear_session_cookie,
@@ -19,7 +21,8 @@ from auth import (
 from config import get_settings
 from database import SessionLocal, get_db, init_db
 from data.demo_seed import seed_demo_data
-from models import User
+from memory_service import HindsightMemoryService
+from models import Business, User
 from repositories import (
     TenantAccessError,
     dashboard_summary,
@@ -41,11 +44,15 @@ from repositories import (
     record_payment_outcome,
 )
 from schemas import (
+    AgentChatRequest,
+    AgentChatResponse,
     DeliveryOutcomeCreate,
     DisputeOutcomeCreate,
     LoginRequest,
     PaymentOutcomeCreate,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -62,10 +69,19 @@ async def lifespan(_app: FastAPI):
             raise
         finally:
             db.close()
+    # Shared services (clients are lazily created; safe when keys missing)
+    _app.state.settings = settings
+    _app.state.memory_service = HindsightMemoryService(settings)
+    _app.state.agent_service = WasoolAgentService(settings)
     yield
+    # best-effort cleanup
+    try:
+        _app.state.memory_service.close()
+    except Exception:
+        pass
 
 
-app = FastAPI(title="Wasool API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="Wasool API", version="0.4.0", lifespan=lifespan)
 
 FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 TEMPLATES_DIR = FRONTEND_DIR / "templates"
@@ -437,6 +453,116 @@ def api_record_delivery_outcome(
         db.rollback()
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
+
+
+def _agent_service(request: Request) -> WasoolAgentService:
+    svc = getattr(request.app.state, "agent_service", None)
+    if svc is None:
+        svc = WasoolAgentService(get_settings(require_external_apis=False))
+        request.app.state.agent_service = svc
+    return svc
+
+
+def _memory_service(request: Request) -> HindsightMemoryService:
+    svc = getattr(request.app.state, "memory_service", None)
+    if svc is None:
+        svc = HindsightMemoryService(get_settings(require_external_apis=False))
+        request.app.state.memory_service = svc
+    return svc
+
+
+@app.get("/api/agent/status")
+def api_agent_status(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    svc = _agent_service(request)
+    biz = db.get(Business, current_user.business_id)
+    try:
+        status_payload = svc.status(db, business_id=current_user.business_id, business_name=biz.name if biz else None)
+        # include memory sync status (non-secret)
+        status_payload["memory_sync"] = svc.memory.status(db, business_id=current_user.business_id)
+        return status_payload
+    except Exception:
+        logger.exception("Agent status check failed")
+        return {
+            "agent": {"available": False, "detail": "Status check failed."},
+            "groq": {"configured": False, "available": False, "detail": "Status check failed."},
+            "hindsight": {"configured": False, "available": False, "detail": "Status check failed."},
+        }
+
+
+@app.post("/api/agent/chat", response_model=AgentChatResponse)
+def api_agent_chat(
+    payload: AgentChatRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    svc = _agent_service(request)
+    biz = db.get(Business, current_user.business_id)
+    try:
+        return svc.chat(
+            db,
+            business_id=current_user.business_id,
+            business_name=biz.name if biz else None,
+            message=payload.message,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        # configuration / service unavailable
+        msg = str(exc)
+        if "not configured" in msg.lower():
+            raise HTTPException(status_code=503, detail=msg) from exc
+        logger.warning("Agent runtime error: %s", type(exc).__name__)
+        raise HTTPException(status_code=503, detail="Agent service is unavailable.") from exc
+    except Exception as exc:
+        logger.exception("Agent chat failed")
+        # Distinguish likely external service issues without leaking internals
+        raise HTTPException(status_code=502, detail="The financial intelligence agent could not complete the request. Please try again.") from exc
+
+
+@app.post("/api/agent/memory/sync")
+def api_agent_memory_sync(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    svc = _memory_service(request)
+    try:
+        result = svc.sync_business(db, business_id=current_user.business_id)
+        db.commit()
+        result["memory_status"] = svc.status(db, business_id=current_user.business_id)
+        return result
+    except LookupError as exc:
+        db.rollback()
+        raise HTTPException(status_code=404, detail="Resource not found") from exc
+    except RuntimeError as exc:
+        db.rollback()
+        # config issue
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except Exception as exc:
+        db.rollback()
+        logger.exception("Memory sync failed")
+        raise HTTPException(status_code=502, detail="Memory synchronization failed. Existing financial records were not modified.") from exc
+
+
+@app.get("/api/agent/memory/status")
+def api_agent_memory_status(
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    svc = _memory_service(request)
+    status_payload = svc.status(db, business_id=current_user.business_id)
+    # Also expose a safe availability probe (no secrets)
+    health = svc.healthcheck(business_id=current_user.business_id)
+    status_payload["health"] = {k: v for k, v in health.items() if k != "detail" or not health.get("available")}
+    if not health.get("available") and health.get("detail"):
+        status_payload["health"]["detail"] = health["detail"]
+    return status_payload
 
 @app.get("/api/dashboard/summary")
 def api_dashboard_summary(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)) -> dict:
