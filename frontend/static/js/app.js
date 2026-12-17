@@ -46,6 +46,7 @@ async function getSearchIndex() {
     { label: 'Suppliers & Payables', tag: 'Page', href: '/suppliers' },
     { label: 'Financial Timeline', tag: 'Page', href: '/timeline' },
     { label: 'Wasool AI Intelligence', tag: 'Page', href: '/intelligence' },
+    { label: 'Import Financial Data', tag: 'Page', href: '/imports' },
     { label: 'Reports & CSV Export', tag: 'Page', href: '/reports' },
   ];
   try {

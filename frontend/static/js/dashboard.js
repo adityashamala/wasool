@@ -55,7 +55,7 @@ function renderCashflowMatrix(invoices, payments, scope = 'all') {
 
   const filtered = scope === 'all'
     ? invoices
-    : invoices.filter((i) => i.direction === scope);
+    : invoices.filter((i) => String(i.direction || '').toLowerCase() === String(scope).toLowerCase());
 
   const totalPaise = filtered.reduce((acc, i) => acc + (i.total_paise || 0), 0);
   document.getElementById('cashflow-total').textContent = formatINRWhole(totalPaise);
@@ -67,7 +67,7 @@ function renderCashflowMatrix(invoices, payments, scope = 'all') {
       label: i.invoice_number,
       date: i.issue_date,
       amount: i.total_paise || 0,
-      kind: i.direction === 'receivable' ? 'ar' : 'ap',
+      kind: String(i.direction || '').toLowerCase() === 'receivable' ? 'ar' : 'ap',
     })),
     ...(scope === 'all'
       ? payments.map((p) => ({
@@ -132,21 +132,24 @@ function renderRecentActivity(summary, invoices, filter = 'all') {
   const tbody = document.getElementById('recent-activity-body');
   if (!tbody) return;
 
-  const invRows = (invoices || []).map((inv) => ({
-    title: inv.invoice_number,
-    sub: inv.direction === 'receivable' ? 'Customer Receivable' : 'Supplier Payable',
-    type: inv.direction === 'receivable' ? 'Receivable' : 'Payable',
-    date: inv.issue_date,
-    amount: inv.total_paise,
-    isNeg: inv.direction === 'payable',
-    status: inv.status,
-    href: inv.direction === 'receivable' && inv.customer_id
-      ? `/customers?customer_id=${inv.customer_id}`
-      : inv.supplier_id
-        ? `/suppliers?supplier_id=${inv.supplier_id}`
-        : '/reports',
-    kind: 'invoices',
-  }));
+  const invRows = (invoices || []).map((inv) => {
+    const isRec = String(inv.direction || '').toLowerCase() === 'receivable';
+    return {
+      title: inv.invoice_number,
+      sub: isRec ? 'Customer Receivable' : 'Supplier Payable',
+      type: isRec ? 'Receivable' : 'Payable',
+      date: inv.issue_date,
+      amount: inv.total_paise,
+      isNeg: !isRec,
+      status: inv.status,
+      href: isRec && inv.customer_id
+        ? `/customers?customer_id=${inv.customer_id}`
+        : inv.supplier_id
+          ? `/suppliers?supplier_id=${inv.supplier_id}`
+          : '/reports',
+      kind: 'invoices',
+    };
+  });
 
   const evRows = (summary?.recent_events || []).map((e) => ({
     title: e.title,
@@ -297,7 +300,7 @@ async function load() {
     document.getElementById('mini-payables-meta').textContent = `${(s.suppliers_with_outstanding || []).length} supplier(s)`;
 
     const arPaid = cachedInvoices
-      .filter((i) => i.direction === 'receivable')
+      .filter((i) => String(i.direction || '').toLowerCase() === 'receivable')
       .reduce((acc, i) => acc + (i.paid_paise || 0), 0);
     const arOverdue = s.overdue_receivables_paise || 0;
     const maxMiniBar = Math.max(1, arPaid, arOverdue);

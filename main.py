@@ -1,12 +1,14 @@
 ﻿from __future__ import annotations
 
+import json
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response, status
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Response, UploadFile, status
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from agent_service import WasoolAgentService
@@ -15,12 +17,15 @@ from auth import (
     clear_session_cookie,
     create_session,
     get_current_user,
+    get_user_by_email,
     revoke_session,
     set_session_cookie,
 )
+from rate_limit import SlidingWindowRateLimiter
 from config import get_settings
 from database import SessionLocal, get_db, init_db
 from data.demo_seed import seed_demo_data
+from ingestion_service import ImportParseError, execute_import_dataset, validate_import_dataset
 from memory_service import HindsightMemoryService
 from models import Business, User
 from repositories import (
@@ -29,16 +34,20 @@ from repositories import (
     detect_repeated_supplier_charges,
     get_customer,
     get_customer_payment_intelligence,
+    get_ingestion_batch,
     get_supplier,
     get_supplier_intelligence,
+    list_audit_events,
     list_customers,
     list_deliveries,
     list_disputes,
     list_event_relationships,
     list_financial_events,
+    list_ingestion_batches,
     list_invoices,
     list_payments,
     list_suppliers,
+    record_audit_event,
     record_delivery_outcome,
     record_dispute_outcome,
     record_payment_outcome,
@@ -73,6 +82,7 @@ async def lifespan(_app: FastAPI):
     _app.state.settings = settings
     _app.state.memory_service = HindsightMemoryService(settings)
     _app.state.agent_service = WasoolAgentService(settings)
+    _app.state.rate_limiter = SlidingWindowRateLimiter()
     yield
     # best-effort cleanup
     try:
@@ -82,6 +92,35 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Wasool API", version="0.4.0", lifespan=lifespan)
+
+
+def _rate_limiter(request: Request) -> SlidingWindowRateLimiter:
+    rl = getattr(request.app.state, "rate_limiter", None)
+    if rl is None:
+        rl = SlidingWindowRateLimiter()
+        request.app.state.rate_limiter = rl
+    return rl
+
+
+@app.middleware("http")
+async def _security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "same-origin")
+    return response
+
+
+@app.exception_handler(SQLAlchemyError)
+async def _sqlalchemy_exception_handler(_request: Request, exc: SQLAlchemyError):
+    logger.exception("Unhandled database error: %s", type(exc).__name__)
+    return JSONResponse(status_code=500, content={"detail": "A database error occurred. Please try again."})
+
+
+@app.exception_handler(Exception)
+async def _unhandled_exception_handler(_request: Request, exc: Exception):
+    logger.exception("Unhandled server error: %s", type(exc).__name__)
+    return JSONResponse(status_code=500, content={"detail": "An unexpected internal error occurred."})
 
 FRONTEND_DIR = Path(__file__).resolve().parent / "frontend"
 TEMPLATES_DIR = FRONTEND_DIR / "templates"
@@ -142,6 +181,11 @@ def page_reports():
     return _page("reports.html")
 
 
+@app.get("/imports")
+def page_imports():
+    return _page("imports.html")
+
+
 @app.get("/api/health")
 def health() -> dict:
     settings = get_settings(require_external_apis=False)
@@ -154,14 +198,36 @@ def health() -> dict:
 
 
 @app.post("/api/auth/login")
-def login(payload: LoginRequest, response: Response, db: Session = Depends(get_db)) -> dict:
+def login(payload: LoginRequest, request: Request, response: Response, db: Session = Depends(get_db)) -> dict:
+    client_ip = request.client.host if request.client else "unknown"
+    _rate_limiter(request).check(bucket="login", key=f"{client_ip}:{payload.email.lower().strip()}", limit=20, window_seconds=60)
     user = authenticate_user(db, email=payload.email, password=payload.password)
     if not user:
+        existing = get_user_by_email(db, email=payload.email)
+        if existing:
+            record_audit_event(
+                db,
+                business_id=existing.business_id,
+                actor_user_id=existing.id,
+                action="AUTH_LOGIN_FAILED",
+                entity_type="user",
+                entity_id=existing.id,
+                details={"email": existing.email},
+            )
+            db.commit()
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
     token = create_session(db, user=user)
+    record_audit_event(
+        db,
+        business_id=user.business_id,
+        actor_user_id=user.id,
+        action="AUTH_LOGIN_SUCCESS",
+        entity_type="user",
+        entity_id=user.id,
+        details={"email": user.email},
+    )
     db.commit()
     set_session_cookie(response, token)
-    from models import Business
     biz = db.get(Business, user.business_id)
     return {
         "ok": True,
@@ -173,6 +239,18 @@ def login(payload: LoginRequest, response: Response, db: Session = Depends(get_d
 def logout(request: Request, response: Response, db: Session = Depends(get_db)) -> dict:
     token = request.cookies.get("wasool_session")
     if token:
+        try:
+            u = get_current_user(request, db)
+            record_audit_event(
+                db,
+                business_id=u.business_id,
+                actor_user_id=u.id,
+                action="AUTH_LOGOUT",
+                entity_type="user",
+                entity_id=u.id,
+            )
+        except HTTPException:
+            pass
         revoke_session(db, token=token)
         db.commit()
     clear_session_cookie(response)
@@ -390,6 +468,15 @@ def api_record_payment_outcome(
             occurred_at=payload.occurred_at,
             evidence_source_ref=payload.evidence_source_ref,
         )
+        record_audit_event(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            action="PAYMENT_OUTCOME_RECORDED",
+            entity_type="payment",
+            entity_id=payload.payment_id,
+            details={"outcome": payload.outcome, "event_id": event.id},
+        )
         db.commit()
         return {"ok": True, "event_id": event.id, "event_type": event.event_type}
     except TenantAccessError as exc:
@@ -417,6 +504,15 @@ def api_record_dispute_outcome(
             evidence_source_ref=payload.evidence_source_ref,
             resolved_amount_paise=payload.resolved_amount_paise,
         )
+        record_audit_event(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            action="DISPUTE_OUTCOME_RECORDED",
+            entity_type="dispute",
+            entity_id=payload.dispute_id,
+            details={"outcome": payload.outcome, "event_id": event.id},
+        )
         db.commit()
         return {"ok": True, "event_id": event.id, "event_type": event.event_type, "dispute_id": payload.dispute_id}
     except TenantAccessError as exc:
@@ -443,6 +539,15 @@ def api_record_delivery_outcome(
             notes=payload.notes,
             occurred_at=payload.occurred_at,
             evidence_source_ref=payload.evidence_source_ref,
+        )
+        record_audit_event(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            action="DELIVERY_OUTCOME_RECORDED",
+            entity_type="delivery",
+            entity_id=payload.delivery_id,
+            details={"outcome": payload.outcome, "event_id": event.id},
         )
         db.commit()
         return {"ok": True, "event_id": event.id, "event_type": event.event_type, "delivery_id": payload.delivery_id}
@@ -500,15 +605,26 @@ def api_agent_chat(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> dict:
+    _rate_limiter(request).check(bucket="agent_chat", key=f"biz:{current_user.business_id}:user:{current_user.id}", limit=20, window_seconds=60)
     svc = _agent_service(request)
     biz = db.get(Business, current_user.business_id)
     try:
-        return svc.chat(
+        res = svc.chat(
             db,
             business_id=current_user.business_id,
             business_name=biz.name if biz else None,
             message=payload.message,
         )
+        record_audit_event(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            action="AGENT_CHAT",
+            entity_type="agent",
+            details={"tools_used": res.get("tools_used", []), "warning_count": len(res.get("warnings", []))},
+        )
+        db.commit()
+        return res
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
@@ -530,9 +646,18 @@ def api_agent_memory_sync(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ) -> dict:
+    _rate_limiter(request).check(bucket="memory_sync", key=f"biz:{current_user.business_id}", limit=10, window_seconds=60)
     svc = _memory_service(request)
     try:
         result = svc.sync_business(db, business_id=current_user.business_id)
+        record_audit_event(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            action="MEMORY_SYNC",
+            entity_type="memory",
+            details={"processed": result.get("processed", 0), "retained": result.get("retained", 0), "failed": result.get("failed", 0)},
+        )
         db.commit()
         result["memory_status"] = svc.status(db, business_id=current_user.business_id)
         return result
@@ -567,3 +692,171 @@ def api_agent_memory_status(
 @app.get("/api/dashboard/summary")
 def api_dashboard_summary(db: Session = Depends(get_db), current_user: User = Depends(get_current_user)) -> dict:
     return dashboard_summary(db, business_id=current_user.business_id)
+
+
+async def _read_import_input(
+    request: Request,
+    file: UploadFile | None,
+    default_record_type: str | None,
+) -> tuple[bytes, str | None, str | None, str | None, str | None]:
+    if file is not None:
+        raw = await file.read()
+        return raw, file.filename, file.content_type, None, default_record_type
+    ct = (request.headers.get("content-type") or "").lower()
+    if "application/json" in ct:
+        body_bytes = await request.body()
+        try:
+            parsed = json.loads(body_bytes.decode("utf-8"))
+        except Exception as exc:
+            raise ImportParseError("Malformed JSON request body.") from exc
+        if isinstance(parsed, dict) and isinstance(parsed.get("content"), str):
+            return (
+                parsed["content"].encode("utf-8"),
+                parsed.get("filename"),
+                None,
+                parsed.get("source_type"),
+                parsed.get("default_record_type") or default_record_type,
+            )
+        return (
+            body_bytes,
+            "payload.json",
+            "application/json",
+            "json",
+            default_record_type,
+        )
+    raise ImportParseError("Provide a CSV/JSON file upload or JSON payload.")
+
+
+def _serialize_batch(b) -> dict:
+    counts = {}
+    errors = []
+    try:
+        counts = json.loads(b.counts_json) if b.counts_json else {}
+    except Exception:
+        counts = {}
+    try:
+        errors = json.loads(b.errors_json) if b.errors_json else []
+    except Exception:
+        errors = []
+    return {
+        "id": b.id,
+        "business_id": b.business_id,
+        "source_name": b.source_name,
+        "source_type": b.source_type,
+        "status": b.status,
+        "started_at": b.started_at.isoformat() if b.started_at else None,
+        "completed_at": b.completed_at.isoformat() if b.completed_at else None,
+        "counts": counts,
+        "errors": errors,
+    }
+
+
+@app.post("/api/imports/validate")
+async def api_validate_import(
+    request: Request,
+    file: UploadFile | None = File(default=None),
+    default_record_type: str | None = Form(default=None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    _rate_limiter(request).check(bucket="import_validate", key=f"biz:{current_user.business_id}", limit=30, window_seconds=60)
+    try:
+        raw, fname, ctype, stype, drt = await _read_import_input(request, file, default_record_type)
+        report = validate_import_dataset(
+            db,
+            business_id=current_user.business_id,
+            content=raw,
+            filename=fname,
+            content_type=ctype,
+            source_type=stype,
+            default_record_type=drt,
+        )
+        return report.to_dict()
+    except ImportParseError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception:
+        logger.exception("Import validation failed")
+        raise HTTPException(status_code=500, detail="Dataset validation failed.")
+
+
+@app.post("/api/imports")
+async def api_execute_import(
+    request: Request,
+    file: UploadFile | None = File(default=None),
+    default_record_type: str | None = Form(default=None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    _rate_limiter(request).check(bucket="import_execute", key=f"biz:{current_user.business_id}", limit=15, window_seconds=60)
+    try:
+        raw, fname, ctype, stype, drt = await _read_import_input(request, file, default_record_type)
+        report = execute_import_dataset(
+            db,
+            business_id=current_user.business_id,
+            actor_user_id=current_user.id,
+            content=raw,
+            filename=fname,
+            content_type=ctype,
+            source_type=stype,
+            default_record_type=drt,
+            memory_service=_memory_service(request),
+        )
+        return report.to_dict()
+    except ImportParseError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    except Exception:
+        db.rollback()
+        logger.exception("Dataset import failed")
+        raise HTTPException(status_code=500, detail="Dataset import failed. No records were saved.")
+
+
+@app.get("/api/imports")
+def api_list_imports(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[dict]:
+    batches = list_ingestion_batches(db, business_id=current_user.business_id)
+    return [_serialize_batch(b) for b in batches]
+
+
+@app.get("/api/imports/{batch_id}")
+def api_get_import(
+    batch_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> dict:
+    try:
+        b = get_ingestion_batch(db, business_id=current_user.business_id, batch_id=batch_id)
+        return _serialize_batch(b)
+    except TenantAccessError as exc:
+        raise _tenant_error(exc) from exc
+
+
+@app.get("/api/audit")
+def api_list_audit(
+    limit: int = 100,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[dict]:
+    events = list_audit_events(db, business_id=current_user.business_id, limit=limit)
+    out = []
+    for e in events:
+        details = None
+        if e.details_json:
+            try:
+                details = json.loads(e.details_json)
+            except Exception:
+                details = None
+        out.append({
+            "id": e.id,
+            "business_id": e.business_id,
+            "actor_user_id": e.actor_user_id,
+            "action": e.action,
+            "entity_type": e.entity_type,
+            "entity_id": e.entity_id,
+            "details": details,
+            "created_at": e.created_at.isoformat() if e.created_at else None,
+        })
+    return out

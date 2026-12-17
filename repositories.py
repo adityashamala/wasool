@@ -7,12 +7,14 @@ from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session
 
 from models import (
+    AuditEvent,
     Business,
     Customer,
     Delivery,
     Dispute,
     EventRelationship,
     FinancialEvent,
+    IngestionBatch,
     Interaction,
     Invoice,
     InvoiceItem,
@@ -807,3 +809,55 @@ def dashboard_summary(db: Session, *, business_id: int, today: date | None = Non
             for d in delayed_deliveries
         ],
     }
+
+
+def record_audit_event(
+    db: Session,
+    *,
+    business_id: int,
+    actor_user_id: int | None,
+    action: str,
+    entity_type: str,
+    entity_id: int | None = None,
+    details: dict | None = None,
+) -> AuditEvent:
+    import json
+
+    ev = AuditEvent(
+        business_id=business_id,
+        actor_user_id=actor_user_id,
+        action=action[:100],
+        entity_type=entity_type[:50],
+        entity_id=entity_id,
+        details_json=json.dumps(details, default=str) if details is not None else None,
+    )
+    db.add(ev)
+    db.flush()
+    return ev
+
+
+def list_audit_events(db: Session, *, business_id: int, limit: int = 100) -> list[AuditEvent]:
+    stmt = (
+        select(AuditEvent)
+        .where(AuditEvent.business_id == business_id)
+        .order_by(AuditEvent.created_at.desc(), AuditEvent.id.desc())
+        .limit(max(1, min(limit, 500)))
+    )
+    return list(db.scalars(stmt))
+
+
+def list_ingestion_batches(db: Session, *, business_id: int, limit: int = 50) -> list[IngestionBatch]:
+    stmt = (
+        select(IngestionBatch)
+        .where(IngestionBatch.business_id == business_id)
+        .order_by(IngestionBatch.started_at.desc(), IngestionBatch.id.desc())
+        .limit(max(1, min(limit, 200)))
+    )
+    return list(db.scalars(stmt))
+
+
+def get_ingestion_batch(db: Session, *, business_id: int, batch_id: int) -> IngestionBatch:
+    obj = db.get(IngestionBatch, batch_id)
+    if not obj or obj.business_id != business_id:
+        raise TenantAccessError("Ingestion batch not found for business")
+    return obj
