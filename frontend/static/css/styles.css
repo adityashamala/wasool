@@ -1,39 +1,40 @@
 ﻿:root {
-  --bg-ambient: linear-gradient(135deg, #d7edd0 0%, #eef2f0 45%, #d9eed6 100%);
-  --bg: #f4f5f6;
-  --bg-subtle: #ecefed;
-  --surface: #ffffff;
-  --surface-2: #f7f8f7;
-  --surface-tint: #eef6e9;
-  --line: #eaeeec;
-  --line-strong: #d8dfdc;
-  --text: #0f201d;
-  --muted: #6e7b78;
-  --muted-2: #939f9c;
+  --bg-ambient: linear-gradient(135deg, #f3ece0 0%, #f7f3ec 48%, #ede4f7 100%);
+  --bg: #f7f3ec;
+  --bg-subtle: #efe7da;
+  --surface: #fffdf9;
+  --surface-2: #f4eee4;
+  --surface-tint: #f2ecf9;
+  --line: #e6ddd1;
+  --line-strong: #d7cbb9;
+  --text: #241938;
+  --muted: #6f6283;
+  --muted-2: #9589a8;
 
-  --forest: #0a2b25;
-  --forest-2: #123e36;
-  --lime: #94ea5b;
-  --lime-hover: #86df4b;
-  --lime-soft: #e6f9d8;
-  --lime-tint: rgba(148, 234, 91, 0.22);
+  --forest: #241938;
+  --forest-2: #372852;
+  --lime: #ddd0ff;
+  --lime-hover: #cebcff;
+  --lime-soft: #efe7fb;
+  --lime-tint: rgba(130, 99, 204, 0.16);
+  --lavender-deep: #8263cc;
 
-  --brand: #0a2b25;
-  --brand-dark: #07201b;
-  --brand-soft: #e7f6dc;
+  --brand: #241938;
+  --brand-dark: #191029;
+  --brand-soft: #efe7fb;
 
-  --danger: #d1534a;
-  --danger-soft: #fdeeed;
-  --warn: #b87a16;
-  --warn-soft: #fdf5e6;
-  --ok: #257a49;
-  --ok-soft: #e8f8de;
-  --blue: #3f6999;
-  --blue-soft: #edf3fa;
+  --danger: #b64840;
+  --danger-soft: #fbeae8;
+  --warn: #a36a16;
+  --warn-soft: #f9eed8;
+  --ok: #266d4e;
+  --ok-soft: #e4f3eb;
+  --blue: #52489c;
+  --blue-soft: #eeecfa;
 
-  --shadow-shell: 0 24px 64px rgba(13, 31, 27, 0.08);
-  --shadow: 0 2px 8px rgba(13, 31, 27, 0.03), 0 10px 24px rgba(13, 31, 27, 0.025);
-  --shadow-sm: 0 2px 6px rgba(13, 31, 27, 0.04);
+  --shadow-shell: 0 24px 64px rgba(36, 25, 56, 0.08);
+  --shadow: 0 2px 8px rgba(36, 25, 56, 0.03), 0 10px 24px rgba(36, 25, 56, 0.03);
+  --shadow-sm: 0 2px 6px rgba(36, 25, 56, 0.04);
 
   --radius-xl: 26px;
   --radius: 20px;
@@ -43,40 +44,44 @@
   --dock-w: 62px;
   --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --font: "Plus Jakarta Sans", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 [data-theme="dark"] {
-  --bg-ambient: linear-gradient(135deg, #0b1614 0%, #101d1a 50%, #0d1a16 100%);
-  --bg: #111b19;
-  --bg-subtle: #182623;
-  --surface: #172321;
-  --surface-2: #1d2b28;
-  --surface-tint: #1d3026;
-  --line: #253532;
-  --line-strong: #324642;
-  --text: #eef4f2;
-  --muted: #9eb0ac;
-  --muted-2: #768884;
+  --bg-ambient: linear-gradient(135deg, #120d1d 0%, #191229 50%, #1e1633 100%);
+  --bg: #151021;
+  --bg-subtle: #201833;
+  --surface: #1e162e;
+  --surface-2: #261d39;
+  --surface-tint: #2a2042;
+  --line: #34284d;
+  --line-strong: #463766;
+  --text: #f7f3ec;
+  --muted: #b7aacb;
+  --muted-2: #8b7da3;
 
-  --forest: #94ea5b;
-  --forest-2: #a8f077;
-  --brand: #94ea5b;
-  --brand-dark: #84dd49;
-  --brand-soft: rgba(148, 234, 91, 0.16);
-  --lime-soft: rgba(148, 234, 91, 0.16);
+  --forest: #d8c7ff;
+  --forest-2: #e4d8ff;
+  --lime: #cbb6ff;
+  --lime-hover: #d8c7ff;
+  --brand: #cbb6ff;
+  --brand-dark: #b99ef9;
+  --brand-soft: rgba(203, 182, 255, 0.16);
+  --lime-soft: rgba(203, 182, 255, 0.16);
+  --lavender-deep: #b79ced;
 
-  --danger: #f07b72;
-  --danger-soft: rgba(240, 123, 114, 0.16);
-  --warn: #f0b64d;
-  --warn-soft: rgba(240, 182, 77, 0.16);
-  --ok: #7de176;
-  --ok-soft: rgba(125, 225, 118, 0.16);
-  --blue: #7eb0e6;
-  --blue-soft: rgba(126, 176, 230, 0.15);
+  --danger: #f08a82;
+  --danger-soft: rgba(240, 138, 130, 0.16);
+  --warn: #f0be67;
+  --warn-soft: rgba(240, 190, 103, 0.16);
+  --ok: #79d4a6;
+  --ok-soft: rgba(121, 212, 166, 0.16);
+  --blue: #b7a8ff;
+  --blue-soft: rgba(183, 168, 255, 0.15);
 
-  --shadow-shell: 0 24px 64px rgba(0, 0, 0, 0.45);
-  --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-shell: 0 24px 64px rgba(0, 0, 0, 0.48);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

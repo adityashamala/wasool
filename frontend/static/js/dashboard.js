@@ -18,10 +18,10 @@ function renderDonut(paidPaise, openArPaise, overdueArPaise, payablesPaise) {
   if (!svg) return;
   const total = Math.max(1, paidPaise + openArPaise + overdueArPaise + payablesPaise);
   const slices = [
-    { val: paidPaise, color: '#0a2b25' },
-    { val: openArPaise, color: '#94ea5b' },
-    { val: overdueArPaise, color: '#6e7b78' },
-    { val: payablesPaise, color: '#d5deda' },
+    { val: paidPaise, color: '#241938' },
+    { val: openArPaise, color: '#8263cc' },
+    { val: overdueArPaise, color: '#cbb6ff' },
+    { val: payablesPaise, color: '#d7cbb9' },
   ];
 
   const r = 52;
