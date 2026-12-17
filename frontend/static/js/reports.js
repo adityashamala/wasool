@@ -32,7 +32,7 @@ async function runReport() {
       const [customers, invoices] = await Promise.all([get('/api/customers'), get('/api/invoices')]);
       const byId = new Map(customers.map((c) => [c.id, c.name]));
       const rows = invoices
-        .filter((i) => i.direction === 'receivable' && inRange(i.issue_date, from, to))
+        .filter((i) => String(i.direction || '').toLowerCase() === 'receivable' && inRange(i.issue_date, from, to))
         .map((i) => ({ ...i, party: byId.get(i.customer_id) || `Customer #${i.customer_id}` }));
       const total = rows.reduce((a, r) => a + (r.outstanding_paise || 0), 0);
       document.getElementById('report-count').textContent = String(rows.length);
@@ -58,7 +58,7 @@ async function runReport() {
       const [customers, invoices] = await Promise.all([get('/api/customers'), get('/api/invoices')]);
       const byId = new Map(customers.map((c) => [c.id, c.name]));
       const rows = invoices
-        .filter((i) => i.direction === 'receivable' && i.status === 'overdue' && inRange(i.due_date, from, to))
+        .filter((i) => String(i.direction || '').toLowerCase() === 'receivable' && String(i.status || '').toLowerCase() === 'overdue' && inRange(i.due_date, from, to))
         .map((i) => ({ ...i, party: byId.get(i.customer_id) || `Customer #${i.customer_id}` }));
       const total = rows.reduce((a, r) => a + (r.outstanding_paise || 0), 0);
       document.getElementById('report-count').textContent = String(rows.length);
@@ -82,7 +82,7 @@ async function runReport() {
       const [suppliers, invoices] = await Promise.all([get('/api/suppliers'), get('/api/invoices')]);
       const byId = new Map(suppliers.map((s) => [s.id, s.name]));
       const rows = invoices
-        .filter((i) => i.direction === 'payable' && inRange(i.issue_date, from, to))
+        .filter((i) => String(i.direction || '').toLowerCase() === 'payable' && inRange(i.issue_date, from, to))
         .map((i) => ({ ...i, party: byId.get(i.supplier_id) || `Supplier #${i.supplier_id}` }));
       const total = rows.reduce((a, r) => a + (r.outstanding_paise || 0), 0);
       document.getElementById('report-count').textContent = String(rows.length);
