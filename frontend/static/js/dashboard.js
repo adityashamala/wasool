@@ -98,8 +98,10 @@ function renderCashflowMatrix(invoices, payments, scope = 'all') {
   const maxAmount = Math.max(1, ...cols.map((c) => c.amount));
   const yTicks = [
     formatCompactINR(maxAmount),
-    formatCompactINR(Math.round(maxAmount * 0.66)),
-    formatCompactINR(Math.round(maxAmount * 0.33)),
+    '',
+    formatCompactINR(Math.round((maxAmount * 4) / 6)),
+    '',
+    formatCompactINR(Math.round((maxAmount * 2) / 6)),
     '₹0',
   ];
 
@@ -123,7 +125,10 @@ function renderCashflowMatrix(invoices, payments, scope = 'all') {
 
   container.innerHTML = `
     <div class="block-matrix">
-      <div class="matrix-yaxis">${yTicks.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+      <div class="matrix-col">
+        <div class="matrix-yaxis">${yTicks.map((t) => `<div class="matrix-ytick">${escapeHtml(t)}</div>`).join('')}</div>
+        <div class="matrix-xlabel">&nbsp;</div>
+      </div>
       ${colHtml}
     </div>`;
 }
@@ -170,7 +175,7 @@ function renderRecentActivity(summary, invoices, filter = 'all') {
   else if (filter === 'events') combined = evRows;
   else combined = [...evRows.slice(0, 4), ...invRows.slice(0, 4)];
 
-  combined = combined.slice(0, 6);
+  combined = combined.slice(0, 4);
 
   if (!combined.length) {
     tbody.innerHTML = `<tr><td colspan="5" class="muted">No recent financial activity recorded yet.</td></tr>`;

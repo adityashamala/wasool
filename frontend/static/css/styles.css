@@ -85,7 +85,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+html { font-size: 15.5px; -webkit-font-smoothing: antialiased; }
 body {
   margin: 0;
   font-family: var(--font);

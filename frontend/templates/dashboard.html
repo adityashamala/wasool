@@ -6,7 +6,8 @@
   <title>Overview — Wasool</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/soria" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/styles.css">
   <link rel="stylesheet" href="/static/css/components.css">
 </head>
@@ -16,7 +17,7 @@
     <header class="topbar">
       <a class="topbar-brand" href="/dashboard">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 7"/></svg>
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5H15.5"/><path d="M6.5 13.5H14.5"/><path d="M10.5 9.5C13.5 9.5 14.2 12.2 12.2 14.6C10.8 16.2 8.2 16.2 6.8 16.2L14 23.5L19.5 10"/><path d="M15.2 10L20.2 23.5L26 9.5"/></svg>
         </div>
         <span class="brand-name">Wasool</span>
       </a>
@@ -111,8 +112,8 @@
                     <span style="height:45%"></span><span style="height:75%"></span><span style="height:55%"></span><span style="height:90%" class="lime"></span><span style="height:60%"></span><span style="height:82%"></span><span style="height:40%"></span><span style="height:70%" class="lime"></span>
                   </div>
                   <div>
-                    <div style="font-weight:700;font-size:.88rem;">Receivables</div>
-                    <div class="small" style="color:var(--ok);font-weight:600;" id="mini-cust-meta">Active accounts</div>
+                    <div style="font-weight:700;font-size:1.05rem;">Receivables</div>
+                    <div class="small" style="color:var(--lavender-deep);font-weight:600;font-size:.86rem;" id="mini-cust-meta">Active accounts</div>
                   </div>
                 </a>
 
@@ -120,23 +121,23 @@
                   <div class="mini-badge-row">
                     <span class="mini-dot-icon lime">S</span>
                     <div>
-                      <div style="font-weight:700;font-size:.82rem;">Suppliers</div>
-                      <div class="small muted" style="font-size:.7rem;">Payables</div>
+                      <div style="font-weight:700;font-size:1rem;">Suppliers</div>
+                      <div class="small muted" style="font-size:.78rem;">Payables</div>
                     </div>
                   </div>
-                  <svg viewBox="0 0 120 34" width="100%" height="34" fill="none" aria-hidden="true">
-                    <path d="M2 28 C18 24, 28 16, 44 19 C58 22, 70 10, 88 12 C100 13, 108 6, 118 4" stroke="var(--ok)" stroke-width="2.2" stroke-linecap="round"/>
+                  <svg viewBox="0 0 120 38" width="100%" height="40" fill="none" aria-hidden="true">
+                    <path d="M2 30 C18 25, 28 18, 44 21 C58 24, 70 11, 88 13 C100 14, 108 6, 118 4" stroke="var(--lavender-deep)" stroke-width="2.6" stroke-linecap="round"/>
                   </svg>
                   <div>
-                    <div class="mono" style="font-weight:700;font-size:.96rem;" id="mini-payables-val">—</div>
-                    <div class="small" style="color:var(--ok);font-weight:600;" id="mini-payables-meta">Obligations</div>
+                    <div class="mono" style="font-family:var(--font-serif);font-weight:600;font-size:1.4rem;" id="mini-payables-val">—</div>
+                    <div class="small" style="color:var(--lavender-deep);font-weight:600;font-size:.86rem;" id="mini-payables-meta">Obligations</div>
                   </div>
                 </a>
               </div>
 
               <div class="mini-grid-2">
                 <a class="mini-card mini-card-lime-grad" href="/reports">
-                  <div style="font-weight:700;font-size:.86rem;">Collection Mix</div>
+                  <div style="font-weight:700;font-size:1.05rem;">Collection Mix</div>
                   <div class="month-bars-wrap">
                     <div class="month-bar-col">
                       <span class="month-bar-pill" id="pill-paid">₹0</span>
@@ -150,22 +151,17 @@
                   <div class="small" style="font-weight:600;opacity:.85;">Paid vs Overdue</div>
                 </a>
 
-                <div class="mini-stack-col">
-                  <a class="mini-tile" href="/timeline">
-                    <span class="mini-dot-icon lime" style="width:30px;height:30px;flex:0 0 auto;">!</span>
-                    <div style="min-width:0;">
-                      <div style="font-weight:700;font-size:.84rem;">Attention</div>
-                      <div class="small muted" id="mini-attention-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Checking signals…</div>
-                    </div>
-                  </a>
-                  <a class="mini-tile" href="/reports">
-                    <span class="mini-tile-dark-tag">INR</span>
-                    <div style="min-width:0;">
-                      <div style="font-weight:700;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="topbar-business">—</div>
-                      <div class="small muted" id="last-updated">Synced</div>
-                    </div>
-                  </a>
-                </div>
+                <a class="mini-card" href="/timeline" style="justify-content:space-between;">
+                  <div class="mini-badge-row" style="justify-content:space-between;width:100%;">
+                    <span class="mini-dot-icon lime" style="width:40px;height:40px;font-size:1rem;">!</span>
+                    <span class="badge badge-pending">Signals</span>
+                  </div>
+                  <div>
+                    <div style="font-family:var(--font-serif);font-size:1.55rem;font-weight:600;margin-bottom:4px;">Attention</div>
+                    <div class="small muted" style="font-size:.9rem;" id="mini-attention-sub">Checking signals…</div>
+                  </div>
+                  <div class="small" style="color:var(--lavender-deep);font-weight:600;" id="last-updated">Inspect timeline →</div>
+                </a>
               </div>
             </div>
 
@@ -237,7 +233,7 @@
                     <div class="donut-pill" id="donut-health-pill">Collection Health — ↗</div>
                   </div>
                   <div class="donut-svg-wrap">
-                    <svg id="exposure-donut-svg" viewBox="0 0 140 140" width="144" height="144"></svg>
+                    <svg id="exposure-donut-svg" viewBox="0 0 140 140" width="170" height="170"></svg>
                     <div class="donut-center">
                       <span class="donut-center-label">Total Tracked</span>
                       <span class="donut-center-val" id="donut-center-total">—</span>
