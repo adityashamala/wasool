@@ -1,10 +1,22 @@
 const INR = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const INR_WHOLE = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 
 export function paiseToRupees(paise) {
   return Number(paise || 0) / 100;
 }
 export function formatINR(paise) {
   return INR.format(paiseToRupees(paise));
+}
+export function formatINRWhole(paise) {
+  return INR_WHOLE.format(paiseToRupees(paise));
+}
+export function formatCompactINR(paise) {
+  const val = Math.abs(paiseToRupees(paise));
+  const sign = paise < 0 ? '-' : '';
+  if (val >= 10000000) return `${sign}₹${(val / 10000000).toFixed(1)}Cr`;
+  if (val >= 100000) return `${sign}₹${(val / 100000).toFixed(1)}L`;
+  if (val >= 1000) return `${sign}₹${(val / 1000).toFixed(1)}K`;
+  return `${sign}₹${Math.round(val)}`;
 }
 export function formatDate(value) {
   if (!value) return '—';
@@ -30,9 +42,10 @@ export function statusBadge(status) {
   const s = String(status || 'unknown').toLowerCase();
   const map = {
     paid: ['Paid', 'badge-paid'],
+    completed: ['Completed', 'badge-paid'],
     overdue: ['Overdue', 'badge-overdue'],
     open: ['Open', 'badge-open'],
-    partially_paid: ['Partially paid', 'badge-partial'],
+    partially_paid: ['Partial', 'badge-partial'],
     disputed: ['Disputed', 'badge-disputed'],
     pending: ['Pending', 'badge-pending'],
     delayed: ['Delayed', 'badge-delayed'],
@@ -42,7 +55,7 @@ export function statusBadge(status) {
     kept: ['Kept', 'badge-paid'],
     resolved: ['Resolved', 'badge-resolved'],
     confirmed: ['Confirmed', 'badge-confirmed'],
-    possible_dependency: ['Possible dependency', 'badge-possible'],
+    possible_dependency: ['Possible', 'badge-possible'],
     unrelated: ['Unrelated', 'badge-open'],
     resolved_corrected: ['Corrected', 'badge-resolved'],
   };

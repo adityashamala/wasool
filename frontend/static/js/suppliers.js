@@ -29,7 +29,7 @@ async function loadDetail(id) {
   try {
     const [supplier, history] = await Promise.all([
       get(`/api/suppliers/${id}`),
-      get(`/api/suppliers/${id}/intelligence`),
+      get(`/api/suppliers/${id}/invoice-history`),
     ]);
     document.getElementById('supplier-detail-title').textContent = supplier.name;
     document.getElementById('supplier-detail-sub').textContent = `${supplier.external_ref || 'No reference'} · ${supplier.email || 'No email on record'}`;
@@ -37,13 +37,15 @@ async function loadDetail(id) {
     const s = history.summary || {};
     const invoices = history.invoices || [];
     const payments = history.payments || [];
+    const repeats = history.repeated_charges || [];
+    const repeatCount = s.repeated_charge_count ?? repeats.length;
 
     detail.innerHTML = `
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="card metric-card" style="box-shadow:none;"><div class="metric-label">Total invoiced</div><div class="metric-value" style="font-size:1.35rem;">${formatINR(s.total_invoiced_paise || 0)}</div></div>
         <div class="card metric-card" style="box-shadow:none;"><div class="metric-label">Total paid</div><div class="metric-value" style="font-size:1.35rem;">${formatINR(s.total_paid_paise || 0)}</div></div>
         <div class="card metric-card" style="box-shadow:none;"><div class="metric-label">Outstanding</div><div class="metric-value" style="font-size:1.35rem;">${formatINR(s.outstanding_paise || 0)}</div></div>
-        <div class="card metric-card" style="box-shadow:none;"><div class="metric-label">Repeated charges</div><div class="metric-value" style="font-size:1.35rem;">${Number(s.repeated_charge_count || 0)}</div><div class="metric-meta ${(s.repeated_charge_count||0)>0?'warn':'good'}">${(s.repeated_charge_count||0)>0 ? 'Review evidence' : 'No repeats detected'}</div></div>
+        <div class="card metric-card" style="box-shadow:none;"><div class="metric-label">Repeated charges</div><div class="metric-value" style="font-size:1.35rem;">${Number(repeatCount)}</div><div class="metric-meta ${repeatCount > 0 ? 'warn' : 'good'}">${repeatCount > 0 ? 'Review evidence' : 'No repeats detected'}</div></div>
       </div>
 
       <div style="margin-bottom:18px;">
@@ -69,7 +71,6 @@ async function loadDetail(id) {
           <tr><td>${formatDate(p.payment_date)}</td><td>${escapeHtml(p.reference || '—')}</td><td>${statusBadge(p.status || 'completed')}</td><td class="num">${formatINR(p.amount_paise)}</td></tr>`).join('') : `<tr><td colspan="4">${emptyState('No payments', 'No supplier payments have been recorded.')}</td></tr>`}</tbody></table></div>
       </div>`;
 
-    const repeats = history.repeated_charges || [];
     const disputes = history.disputes || [];
     const deliveries = history.deliveries || [];
     side.innerHTML = `

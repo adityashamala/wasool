@@ -104,9 +104,12 @@ async function runReport() {
     }
 
     if (type === 'repeated_charges') {
-      const [suppliers, alerts] = await Promise.all([get('/api/suppliers'), get('/api/suppliers/repeated-charges')]);
+      const [suppliers, summary] = await Promise.all([get('/api/suppliers'), get('/api/dashboard/summary')]);
+      const alerts = summary?.repeated_charge_alerts || [];
       const byId = new Map(suppliers.map((s) => [s.id, s.name]));
-      const rows = alerts.filter((a) => inRange(a.last_seen, from, to)).map((a) => ({ ...a, supplier: byId.get(a.supplier_id) || a.supplier_name || `Supplier #${a.supplier_id}` }));
+      const rows = alerts
+        .filter((a) => inRange(a.last_seen, from, to))
+        .map((a) => ({ ...a, supplier: byId.get(a.supplier_id) || a.supplier_name || `Supplier #${a.supplier_id}` }));
       const total = rows.reduce((a, r) => a + (r.amount_paise || 0), 0);
       document.getElementById('report-count').textContent = String(rows.length);
       document.getElementById('report-total').textContent = formatINR(total);
@@ -147,7 +150,7 @@ async function runReport() {
         { label: 'Title', key: 'title' },
         { label: 'Entity', key: 'entity' },
         { label: 'Amount', align: 'right', html: (r) => r.amount_paise != null ? escapeHtml(formatINR(r.amount_paise)) : '—' },
-        { label: 'Reference', key: 'reference' },
+        { label: 'Status', key: 'verification_status' },
       ], rows);
     }
   } catch (e) {
@@ -162,7 +165,6 @@ function exportCurrent() {
   const rows = lastRows.map((r) => lastHeaders.map((h) => {
     if (h.key === 'amount_paise' || h.key === 'total_paise' || h.key === 'outstanding_paise' || h.key === 'paid_paise') return (r[h.key] ?? '') === '' ? '' : (Number(r[h.key]) / 100).toFixed(2);
     if (h.html) {
-      // best-effort plain text extraction
       const tmp = document.createElement('div'); tmp.innerHTML = h.html(r); return tmp.textContent || '';
     }
     return r[h.key] ?? '';
@@ -173,7 +175,6 @@ function exportCurrent() {
 document.getElementById('run-report').addEventListener('click', runReport);
 document.getElementById('export-csv-btn').addEventListener('click', exportCurrent);
 
-// preselect from query
 const params = new URLSearchParams(location.search);
 const t = params.get('type');
 if (t) document.getElementById('report-type').value = t;

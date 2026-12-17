@@ -1,79 +1,350 @@
-import { get } from './api.js';
-import { formatINR, formatDateTime, escapeHtml, statusBadge, emptyState, showError } from './components.js';
+import { get, post } from './api.js';
+import {
+  formatINR,
+  formatINRWhole,
+  formatCompactINR,
+  formatDate,
+  escapeHtml,
+  statusBadge,
+  showError,
+} from './components.js';
 
-function attentionItem(title, sub, amount, badge, href) {
-  return `<div class="list-row">
-    <div><p class="list-title">${href ? `<a class="table-link" href="${href}">` : ''}${escapeHtml(title)}${href ? '</a>' : ''}</p><p class="list-sub">${escapeHtml(sub)}</p></div>
-    <div class="list-right">${badge || ''}${amount !== undefined ? `<div class="tl-amount" style="margin-top:6px">${escapeHtml(amount)}</div>` : ''}</div>
-  </div>`;
+let cachedSummary = null;
+let cachedInvoices = [];
+let cachedPayments = [];
+
+function renderDonut(paidPaise, openArPaise, overdueArPaise, payablesPaise) {
+  const svg = document.getElementById('exposure-donut-svg');
+  if (!svg) return;
+  const total = Math.max(1, paidPaise + openArPaise + overdueArPaise + payablesPaise);
+  const slices = [
+    { val: paidPaise, color: '#0a2b25' },
+    { val: openArPaise, color: '#94ea5b' },
+    { val: overdueArPaise, color: '#6e7b78' },
+    { val: payablesPaise, color: '#d5deda' },
+  ];
+
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  let offset = 0;
+  const arcs = slices
+    .filter((s) => s.val > 0)
+    .map((s) => {
+      const len = (s.val / total) * c;
+      const gap = slices.filter((x) => x.val > 0).length > 1 ? 4 : 0;
+      const dash = Math.max(2, len - gap);
+      const el = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${s.color}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${dash} ${c}" stroke-dashoffset="${-offset}" transform="rotate(-90 70 70)"/>`;
+      offset += len;
+      return el;
+    });
+
+  svg.innerHTML = `
+    <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="18"/>
+    ${arcs.join('')}`;
+
+  const totalTracked = paidPaise + openArPaise + overdueArPaise + payablesPaise;
+  document.getElementById('donut-center-total').textContent = formatCompactINR(totalTracked);
+  const totalAr = paidPaise + openArPaise + overdueArPaise;
+  const rate = totalAr > 0 ? Math.round((paidPaise / totalAr) * 100) : 100;
+  document.getElementById('donut-health-pill').textContent = `Collected ${rate}% ↗`;
+}
+
+function renderCashflowMatrix(invoices, payments, scope = 'all') {
+  const container = document.getElementById('cashflow-matrix');
+  if (!container) return;
+
+  const filtered = scope === 'all'
+    ? invoices
+    : invoices.filter((i) => i.direction === scope);
+
+  const totalPaise = filtered.reduce((acc, i) => acc + (i.total_paise || 0), 0);
+  document.getElementById('cashflow-total').textContent = formatINRWhole(totalPaise);
+
+  // Build 7 columns from real invoices/payments or recent days
+  const cols = [];
+  const items = [
+    ...filtered.map((i) => ({
+      label: i.invoice_number,
+      date: i.issue_date,
+      amount: i.total_paise || 0,
+      kind: i.direction === 'receivable' ? 'ar' : 'ap',
+    })),
+    ...(scope === 'all'
+      ? payments.map((p) => ({
+          label: p.reference || `Pay #${p.id}`,
+          date: p.payment_date,
+          amount: p.amount_paise || 0,
+          kind: 'paid',
+        }))
+      : []),
+  ].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+  const labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  for (let idx = 0; idx < 7; idx += 1) {
+    const item = items[idx];
+    if (item) {
+      const shortDate = item.date ? String(item.date).slice(5) : labels[idx];
+      cols.push({
+        label: shortDate,
+        amount: item.amount,
+        kind: item.kind,
+        title: `${item.label}: ${formatINR(item.amount)}`,
+      });
+    } else {
+      cols.push({ label: labels[idx], amount: 0, kind: 'empty', title: 'No activity' });
+    }
+  }
+
+  const maxAmount = Math.max(1, ...cols.map((c) => c.amount));
+  const yTicks = [
+    formatCompactINR(maxAmount),
+    formatCompactINR(Math.round(maxAmount * 0.66)),
+    formatCompactINR(Math.round(maxAmount * 0.33)),
+    '₹0',
+  ];
+
+  const colHtml = cols
+    .map((col) => {
+      const levels = col.amount > 0 ? Math.max(1, Math.min(6, Math.round((col.amount / maxAmount) * 6))) : 0;
+      const cells = [];
+      for (let r = 0; r < 6; r += 1) {
+        if (r < levels) {
+          let cls = 'c-soft';
+          if (col.kind === 'ar') cls = r >= levels - 2 ? 'c-dark' : 'c-mid';
+          else if (col.kind === 'ap' || col.kind === 'paid') cls = r >= levels - 2 ? 'c-lime' : 'c-soft';
+          cells.push(`<div class="matrix-cell ${cls}" title="${escapeHtml(col.title)}"></div>`);
+        } else {
+          cells.push(`<div class="matrix-cell empty-cell"></div>`);
+        }
+      }
+      return `<div class="matrix-col" title="${escapeHtml(col.title)}"><div class="matrix-cells">${cells.join('')}</div><div class="matrix-xlabel">${escapeHtml(col.label)}</div></div>`;
+    })
+    .join('');
+
+  container.innerHTML = `
+    <div class="block-matrix">
+      <div class="matrix-yaxis">${yTicks.map((t) => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+      ${colHtml}
+    </div>`;
+}
+
+function renderRecentActivity(summary, invoices, filter = 'all') {
+  const tbody = document.getElementById('recent-activity-body');
+  if (!tbody) return;
+
+  const invRows = (invoices || []).map((inv) => ({
+    title: inv.invoice_number,
+    sub: inv.direction === 'receivable' ? 'Customer Receivable' : 'Supplier Payable',
+    type: inv.direction === 'receivable' ? 'Receivable' : 'Payable',
+    date: inv.issue_date,
+    amount: inv.total_paise,
+    isNeg: inv.direction === 'payable',
+    status: inv.status,
+    href: inv.direction === 'receivable' && inv.customer_id
+      ? `/customers?customer_id=${inv.customer_id}`
+      : inv.supplier_id
+        ? `/suppliers?supplier_id=${inv.supplier_id}`
+        : '/reports',
+    kind: 'invoices',
+  }));
+
+  const evRows = (summary?.recent_events || []).map((e) => ({
+    title: e.title,
+    sub: (e.event_type || '').replace(/_/g, ' ').toLowerCase(),
+    type: 'Event',
+    date: e.occurred_at,
+    amount: e.amount_paise,
+    isNeg: false,
+    status: String(e.event_type || '').includes('DELAY') || String(e.event_type || '').includes('RISK') || String(e.event_type || '').includes('DISCREPANCY')
+      ? 'pending'
+      : 'confirmed',
+    href: '/timeline',
+    kind: 'events',
+  }));
+
+  let combined = [];
+  if (filter === 'invoices') combined = invRows;
+  else if (filter === 'events') combined = evRows;
+  else combined = [...evRows.slice(0, 4), ...invRows.slice(0, 4)];
+
+  combined = combined.slice(0, 6);
+
+  if (!combined.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="muted">No recent financial activity recorded yet.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = combined
+    .map(
+      (row) => `
+      <tr>
+        <td>
+          <a class="table-link" href="${row.href}">${escapeHtml(row.title)}</a>
+          <div class="small muted">${escapeHtml(row.sub)}</div>
+        </td>
+        <td class="small muted">${escapeHtml(row.type)}</td>
+        <td class="small muted">${escapeHtml(formatDate(row.date))}</td>
+        <td class="num" style="font-weight:700;color:${row.isNeg ? 'var(--danger)' : 'var(--text)'};">
+          ${row.amount != null ? `${row.isNeg ? '-' : ''}${escapeHtml(formatINR(row.amount))}` : '—'}
+        </td>
+        <td class="num">${statusBadge(row.status)}</td>
+      </tr>`
+    )
+    .join('');
+}
+
+async function wireInlineAssistant() {
+  const pill = document.getElementById('dash-ai-pill');
+  const input = document.getElementById('dash-ai-input');
+  const sendBtn = document.getElementById('dash-ai-send');
+  const replyEl = document.getElementById('dash-ai-reply');
+  const chips = document.querySelectorAll('#dash-ai-chips .ai-chip');
+
+  try {
+    const st = await get('/api/agent/status');
+    const groqOk = st?.groq?.available;
+    if (pill) {
+      pill.className = `status-pill ${groqOk ? 'ok' : 'warn'}`;
+      pill.innerHTML = `<span class="status-dot"></span>${groqOk ? 'Online' : 'DB Ready'}`;
+    }
+  } catch {
+    if (pill) {
+      pill.className = 'status-pill warn';
+      pill.innerHTML = '<span class="status-dot"></span>Offline';
+    }
+  }
+
+  const ask = async (text) => {
+    const msg = String(text || '').trim();
+    if (!msg) return;
+    if (replyEl) {
+      replyEl.classList.add('open');
+      replyEl.innerHTML = '<span class="muted">Wasool is checking your financial records…</span>';
+    }
+    if (sendBtn) sendBtn.disabled = true;
+    try {
+      const res = await post('/api/agent/chat', { message: msg });
+      const formatted = escapeHtml(res?.answer || 'No response returned.')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+      replyEl.innerHTML = `<div>${formatted}</div><div style="margin-top:8px;"><a class="text-btn" href="/intelligence">Inspect full evidence in Intelligence →</a></div>`;
+    } catch (e) {
+      replyEl.innerHTML = `<span style="color:var(--danger);font-weight:600;">${escapeHtml(e.message || 'Agent unavailable.')}</span> <a class="text-btn" href="/intelligence">Open Intelligence →</a>`;
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+    }
+  };
+
+  sendBtn?.addEventListener('click', () => {
+    const q = input?.value || '';
+    if (input) input.value = '';
+    ask(q);
+  });
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const q = input.value;
+      input.value = '';
+      ask(q);
+    }
+  });
+  chips.forEach((c) => {
+    c.addEventListener('click', () => ask(c.textContent));
+  });
 }
 
 async function load() {
   try {
-    const s = await get('/api/dashboard/summary');
-    document.getElementById('kpi-receivables').textContent = formatINR(s.receivables_paise);
-    document.getElementById('kpi-overdue').textContent = formatINR(s.overdue_receivables_paise);
-    document.getElementById('kpi-payables').textContent = formatINR(s.payables_paise);
-    const signalCount = (s.repeated_charge_alerts?.length || 0) + (s.delivery_delays?.length || 0) + (s.customers_with_outstanding || []).filter((c) => (c.missed_promise_count || 0) > 0).length;
+    const [s, invoices, payments] = await Promise.all([
+      get('/api/dashboard/summary'),
+      get('/api/invoices').catch(() => []),
+      get('/api/payments').catch(() => []),
+    ]);
+    cachedSummary = s;
+    cachedInvoices = invoices || [];
+    cachedPayments = payments || [];
+
+    const signalCount =
+      (s.repeated_charge_alerts?.length || 0) +
+      (s.delivery_delays?.length || 0) +
+      (s.customers_with_outstanding || []).filter((c) => (c.missed_promise_count || 0) > 0).length;
+
+    const netPaise = (s.receivables_paise || 0) - (s.payables_paise || 0);
+    document.getElementById('kpi-hero-net').textContent = formatINRWhole(netPaise);
+    document.getElementById('kpi-hero-sub').textContent = `Net Position · Receivables ${formatCompactINR(s.receivables_paise)} vs Payables ${formatCompactINR(s.payables_paise)}`;
+
+    document.getElementById('kpi-receivables').textContent = formatINRWhole(s.receivables_paise);
+    document.getElementById('kpi-overdue').textContent = formatINRWhole(s.overdue_receivables_paise);
+    document.getElementById('kpi-payables').textContent = formatINRWhole(s.payables_paise);
     document.getElementById('kpi-signals').textContent = String(signalCount);
-    document.getElementById('kpi-overdue-meta').textContent = s.overdue_receivables_paise > 0 ? 'Needs follow-up' : 'No overdue receivables';
-    document.getElementById('kpi-overdue-meta').className = 'metric-meta ' + (s.overdue_receivables_paise > 0 ? 'bad' : 'good');
-    document.getElementById('kpi-payables-meta').textContent = `Overdue: ${formatINR(s.overdue_payables_paise)}`;
-    document.getElementById('kpi-signals-meta').textContent = signalCount > 0 ? 'Repeated charges, delays, or missed promises' : 'No active signals detected';
-    document.getElementById('kpi-signals-meta').className = 'metric-meta ' + (signalCount > 0 ? 'warn' : 'good');
-    document.getElementById('last-updated').textContent = 'Updated ' + new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-    const items = [];
-    (s.customers_with_outstanding || []).forEach((c) => {
-      if ((c.overdue_amount_paise || 0) > 0 || (c.missed_promise_count || 0) > 0) {
-        items.push(attentionItem(c.name, `${c.missed_promise_count || 0} missed promise(s) recorded`, formatINR(c.overdue_amount_paise || c.outstanding_paise), statusBadge('overdue'), `/customers?customer_id=${c.customer_id}`));
-      }
+    document.getElementById('kpi-receivables-meta').textContent = `${(s.customers_with_outstanding || []).length} customer(s)`;
+    document.getElementById('kpi-overdue-chip').textContent = s.overdue_receivables_paise > 0 ? 'Overdue' : 'Clear';
+    document.getElementById('kpi-overdue-chip').className = `trend-chip ${s.overdue_receivables_paise > 0 ? 'bad' : 'good'}`;
+    document.getElementById('kpi-overdue-meta').textContent = s.overdue_receivables_paise > 0 ? 'Needs follow-up' : 'All current';
+
+    document.getElementById('kpi-payables-meta').textContent = `Overdue: ${formatCompactINR(s.overdue_payables_paise)}`;
+    document.getElementById('kpi-signals-chip').textContent = signalCount > 0 ? `${signalCount} Flagged` : 'Healthy';
+    document.getElementById('kpi-signals-chip').className = `trend-chip ${signalCount > 0 ? 'warn' : 'good'}`;
+
+    // Left mini cards
+    const custCount = (s.customers_with_outstanding || []).length;
+    document.getElementById('mini-cust-count').textContent = `${custCount} due`;
+    document.getElementById('mini-cust-meta').textContent = s.overdue_receivables_paise > 0
+      ? `${formatCompactINR(s.overdue_receivables_paise)} overdue`
+      : 'No overdue AR';
+    document.getElementById('mini-payables-val').textContent = formatCompactINR(s.payables_paise);
+    document.getElementById('mini-payables-meta').textContent = `${(s.suppliers_with_outstanding || []).length} supplier(s)`;
+
+    const arPaid = cachedInvoices
+      .filter((i) => i.direction === 'receivable')
+      .reduce((acc, i) => acc + (i.paid_paise || 0), 0);
+    const arOverdue = s.overdue_receivables_paise || 0;
+    const maxMiniBar = Math.max(1, arPaid, arOverdue);
+    document.getElementById('pill-paid').textContent = formatCompactINR(arPaid);
+    document.getElementById('pill-overdue').textContent = formatCompactINR(arOverdue);
+    document.getElementById('bar-paid').style.height = `${Math.max(22, Math.round((arPaid / maxMiniBar) * 100))}%`;
+    document.getElementById('bar-overdue').style.height = `${Math.max(22, Math.round((arOverdue / maxMiniBar) * 100))}%`;
+
+    document.getElementById('mini-attention-sub').textContent =
+      signalCount > 0 ? `${signalCount} alert(s) to inspect` : 'No urgent alerts';
+    document.getElementById('last-updated').textContent =
+      'Updated ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+    // Donut
+    const openCurrentAr = Math.max(0, (s.receivables_paise || 0) - arOverdue);
+    renderDonut(arPaid, openCurrentAr, arOverdue, s.payables_paise || 0);
+
+    // Split Account Overview
+    const totalVolume = (s.receivables_paise || 0) + (s.payables_paise || 0);
+    document.getElementById('balance-overview-total').textContent = formatINRWhole(totalVolume);
+    document.getElementById('split-ar-val').textContent = formatINRWhole(s.receivables_paise);
+    document.getElementById('split-ar-sub').textContent = `${custCount} customer account(s)`;
+    document.getElementById('split-ap-val').textContent = formatINRWhole(s.payables_paise);
+    document.getElementById('split-ap-sub').textContent = `${(s.repeated_charge_alerts || []).length} charge signal(s)`;
+
+    // Cashflow & Recent Activity
+    renderCashflowMatrix(cachedInvoices, cachedPayments, 'all');
+    renderRecentActivity(cachedSummary, cachedInvoices, 'all');
+
+    document.getElementById('cashflow-scope')?.addEventListener('change', (e) => {
+      renderCashflowMatrix(cachedInvoices, cachedPayments, e.target.value);
     });
-    (s.repeated_charge_alerts || []).forEach((a) => {
-      items.push(attentionItem(`${a.supplier_name}: ${a.description}`, `${a.occurrences} occurrences (${a.first_seen || '—'} to ${a.last_seen || '—'}). ${a.evidence || ''}`, formatINR(a.amount_paise), '<span class="badge badge-possible">Potential discrepancy</span>', `/suppliers?supplier_id=${a.supplier_id}`));
+    document.getElementById('activity-filter')?.addEventListener('change', (e) => {
+      renderRecentActivity(cachedSummary, cachedInvoices, e.target.value);
     });
-    (s.delivery_delays || []).forEach((d) => {
-      items.push(attentionItem('Supplier delivery delayed', d.notes || `Delivery #${d.id} was delayed.`, d.promised_date ? `Promised ${d.promised_date}` : undefined, statusBadge('delayed'), `/suppliers?supplier_id=${d.supplier_id}`));
+
+    // Make KPI cards clickable
+    document.querySelectorAll('.kpi-bento[data-href]').forEach((card) => {
+      card.addEventListener('click', () => {
+        location.href = card.getAttribute('data-href');
+      });
     });
-    document.getElementById('attention-list').innerHTML = items.length ? `<div class="stack">${items.join('')}</div>` : emptyState('No urgent signals', 'No overdue balances, repeated charge alerts, or delayed deliveries to review right now.');
-
-    const ev = s.recent_events || [];
-    document.getElementById('recent-events').innerHTML = ev.length ? `<div class="stack">${ev.map((e) => `
-      <div class="list-row">
-        <div><p class="list-title">${escapeHtml(e.title)}</p><p class="list-sub">${formatDateTime(e.occurred_at)} · ${escapeHtml((e.event_type || '').replace(/_/g, ' ').toLowerCase())}</p></div>
-        <div class="list-right">${e.amount_paise != null ? `<div class="tl-amount">${formatINR(e.amount_paise)}</div>` : ''}</div>
-      </div>`).join('')}</div>` : emptyState('No events yet', 'Financial events will appear here as activity is recorded.');
-
-    const cust = s.customers_with_outstanding || [];
-    document.getElementById('customers-outstanding-body').innerHTML = cust.length ? cust.map((c) => `
-      <tr>
-        <td><a class="table-link" href="/customers?customer_id=${c.customer_id}">${escapeHtml(c.name)}</a></td>
-        <td class="num">${formatINR(c.outstanding_paise)}</td>
-        <td class="num">${formatINR(c.overdue_amount_paise)}</td>
-        <td class="num">${Number(c.missed_promise_count || 0)}</td>
-      </tr>`).join('') : `<tr><td colspan="4"><div class="empty"><p class="empty-title">No outstanding customer balances</p><p>All recorded customer invoices are settled.</p></div></td></tr>`;
-
-    const sup = s.suppliers_with_outstanding || [];
-    const alerts = s.repeated_charge_alerts || [];
-    const supHtml = [];
-    if (sup.length) {
-      supHtml.push(`<div style="margin-bottom:14px"><div class="small muted" style="margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Outstanding obligations</div><div class="stack">${sup.map((x) => `
-        <div class="list-row"><div><p class="list-title"><a class="table-link" href="/suppliers?supplier_id=${x.supplier_id}">${escapeHtml(x.name)}</a></p><p class="list-sub">Outstanding payable balance</p></div><div class="list-right"><div class="tl-amount">${formatINR(x.outstanding_paise)}</div></div></div>`).join('')}</div></div>`);
-    }
-    if (alerts.length) {
-      supHtml.push(`<div><div class="small muted" style="margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Repeated charges (evidence-backed)</div><div class="stack">${alerts.map((a) => `
-        <div class="list-row"><div><p class="list-title"><a class="table-link" href="/suppliers?supplier_id=${a.supplier_id}">${escapeHtml(a.supplier_name)}</a> · ${escapeHtml(a.description)}</p><p class="list-sub">${escapeHtml(a.evidence || '')}</p></div><div class="list-right"><span class="badge badge-possible">Potential discrepancy</span><div class="tl-amount" style="margin-top:6px">${formatINR(a.amount_paise)}</div></div></div>`).join('')}</div></div>`);
-    }
-    document.getElementById('supplier-signals').innerHTML = supHtml.length ? supHtml.join('') : emptyState('No supplier signals', 'No outstanding supplier balances or repeated charge alerts were found.');
-
-    const nav = (id, href) => { const el = document.getElementById(id)?.closest('.metric-card'); if (el) { el.style.cursor = 'pointer'; el.onclick = () => { location.href = href; }; } };
-    nav('kpi-receivables', '/customers');
-    nav('kpi-overdue', '/reports?type=overdue');
-    nav('kpi-payables', '/suppliers');
-    nav('kpi-signals', '/timeline');
   } catch (e) {
     console.error(e);
     showError(e.message || 'Failed to load dashboard.');
   }
 }
+
 load();
+wireInlineAssistant();

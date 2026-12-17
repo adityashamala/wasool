@@ -66,15 +66,16 @@ function renderRelationships(rows) {
   el.innerHTML = `<div class="rel-flow">${rels.map((r) => {
     const from = byId.get(r.from_event_id);
     const to = byId.get(r.to_event_id);
-    const conf = String(r.confidence || '').toLowerCase();
+    const conf = String(r.confidence_label || r.confidence || '').toLowerCase();
     const confBadge = statusBadge(conf || 'possible_dependency');
+    const reasonText = r.evidence_text || r.reason || 'No reason recorded.';
     return `
       <div class="rel-node">
         <p class="rel-node-title">${escapeHtml(from ? from.title : `Event #${r.from_event_id}`)}</p>
         <p class="rel-node-meta">${from ? formatDateTime(from.occurred_at) : ''}</p>
         <div class="rel-edge ${conf === 'confirmed' ? 'confirmed' : 'possible'}">
           <div>${confBadge} <span class="small muted" style="margin-left:8px;">${escapeHtml(titleCase(r.relationship_type))}</span></div>
-          <div class="small">${escapeHtml(r.reason || 'No reason recorded.')}</div>
+          <div class="small">${escapeHtml(reasonText)}</div>
           <div class="small muted">→ ${escapeHtml(to ? to.title : `Event #${r.to_event_id}`)}${to ? ` (${formatDateTime(to.occurred_at)})` : ''}</div>
         </div>
       </div>`;
@@ -89,7 +90,6 @@ async function init() {
       get('/api/customers'),
       get('/api/suppliers'),
     ]);
-    // newest first already from backend; keep as-is
     const typeSel = document.getElementById('event-type-filter');
     const types = [...new Set(events.map((e) => e.event_type).filter(Boolean))];
     types.forEach((t) => { const o = document.createElement('option'); o.value = t; o.textContent = typeLabel(t); typeSel.appendChild(o); });
