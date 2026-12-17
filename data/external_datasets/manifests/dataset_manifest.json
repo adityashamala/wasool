@@ -1,0 +1,81 @@
+{
+  "manifest_version": "1.0",
+  "datasets": [
+    {
+      "dataset_id": "leaklens_ripplecash_v1",
+      "original_filename": "leaklens_ripplecash.sql (and leaklens.db)",
+      "database_type": "SQLite 3",
+      "source_format": "SQLite SQL dump",
+      "raw_path": "data/external_datasets/raw/leaklens_ripplecash.sql",
+      "processed_path": "data/external_datasets/processed/leaklens_ripplecash.json",
+      "transformer_script": "data/external_datasets/transform_leaklens.py",
+      "safe_for_repository": true,
+      "safety_notes": "100% synthetic fictional business data (Deccan Precision Components Pvt Ltd, Hyderabad). Contains zero real PII, credentials, or confidential records.",
+      "tables_included": [
+        "suppliers",
+        "contract_rates",
+        "purchase_orders",
+        "supplier_invoices",
+        "invoice_lines",
+        "deliveries",
+        "supplier_payments",
+        "customers",
+        "customer_invoices",
+        "customer_payments",
+        "customer_orders",
+        "disputes",
+        "discrepancy_flags",
+        "cash_events",
+        "ripple_chains",
+        "ripple_links"
+      ],
+      "source_record_counts": {
+        "customers": 6,
+        "suppliers": 6,
+        "contract_rates": 6,
+        "purchase_orders": 67,
+        "supplier_invoices": 68,
+        "invoice_lines": 81,
+        "deliveries": 67,
+        "supplier_payments": 64,
+        "customer_invoices": 61,
+        "customer_payments": 60,
+        "customer_orders": 14,
+        "disputes": 4,
+        "discrepancy_flags": 19,
+        "cash_events": 26,
+        "ripple_chains": 3,
+        "ripple_links": 9
+      },
+      "processed_record_counts": {
+        "customers": 6,
+        "suppliers": 6,
+        "invoices": 129,
+        "payments": 123,
+        "deliveries": 67,
+        "disputes": 4,
+        "events": 26,
+        "total": 361
+      },
+      "data_categories": [
+        "accounts_receivable",
+        "accounts_payable",
+        "invoice_line_discrepancies",
+        "recurring_supplier_fees",
+        "contract_rate_variances",
+        "payment_delays",
+        "delivery_delays",
+        "disputes",
+        "cashflow_events"
+      ],
+      "transformation_performed": true,
+      "transformation_description": "Mapped SQLite relational tables into Wasool Phase 6 JSON format with deterministic LL-* external_ref/source_ref IDs, explicit INR currency (per source paise documentation), contract_rates -> expected_unit_price_paise, and service_fee/surcharge discrepancy flags. Negative credit lines (-250000, -1800000) are preserved in invoice notes and the zero-rupee offset payment (payment_id=40) is skipped to satisfy Wasool positive-amount constraints. ripple_chains/ripple_links/customer_orders are not directly imported by Phase 6 ingestion.",
+      "intended_test_scenarios": [
+        "Scenario A: Recurring supplier charges (Godavari Packaging Solutions Facility Surcharge x5, Handling & Service Fee x2; Charminar Logistics Fuel Adjustment Surcharge x3) and rate-above-contract variances (Vizag Steel Traders).",
+        "Scenario B: Customer payment delays and overdue receivables (Sharma Traders DPC/26/0055, Bright Pumps DPC/26/0061).",
+        "Scenario C/D: Supplier delivery delays (Vizag Steel Traders 10d delay, Hyderabad Tooling Co. 6d and 12d delays) and connected financial events.",
+        "Phase 6 idempotency, duplicate prevention, validation, tenant isolation, and post-commit Hindsight memory retention."
+      ]
+    }
+  ]
+}

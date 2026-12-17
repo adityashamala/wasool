@@ -168,7 +168,7 @@
 .top-nav {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   background: var(--surface);
   padding: 5px;
   border-radius: 999px;
@@ -180,9 +180,9 @@
 }
 .top-nav::-webkit-scrollbar { display: none; }
 .top-nav-link {
-  padding: 8px 18px;
+  padding: 8px 13px;
   border-radius: 999px;
-  font-size: .88rem;
+  font-size: .85rem;
   font-weight: 500;
   color: var(--muted);
   transition: all var(--transition);
