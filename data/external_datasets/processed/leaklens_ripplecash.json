@@ -1,0 +1,5112 @@
+{
+  "customers": [
+    {
+      "external_ref": "LL-CUST-1",
+      "name": "Sharma Traders",
+      "source_ref": "ll:customer:1"
+    },
+    {
+      "external_ref": "LL-CUST-2",
+      "name": "Anand Auto Works",
+      "source_ref": "ll:customer:2"
+    },
+    {
+      "external_ref": "LL-CUST-3",
+      "name": "Rao Engineering",
+      "source_ref": "ll:customer:3"
+    },
+    {
+      "external_ref": "LL-CUST-4",
+      "name": "Bright Pumps",
+      "source_ref": "ll:customer:4"
+    },
+    {
+      "external_ref": "LL-CUST-5",
+      "name": "Deccan Agro Implements",
+      "source_ref": "ll:customer:5"
+    },
+    {
+      "external_ref": "LL-CUST-6",
+      "name": "Lakshmi Machinery",
+      "source_ref": "ll:customer:6"
+    }
+  ],
+  "suppliers": [
+    {
+      "external_ref": "LL-SUP-1",
+      "name": "Godavari Packaging Solutions",
+      "source_ref": "ll:supplier:1"
+    },
+    {
+      "external_ref": "LL-SUP-2",
+      "name": "Vizag Steel Traders",
+      "source_ref": "ll:supplier:2"
+    },
+    {
+      "external_ref": "LL-SUP-3",
+      "name": "Charminar Logistics",
+      "source_ref": "ll:supplier:3"
+    },
+    {
+      "external_ref": "LL-SUP-4",
+      "name": "Nizam Electricals",
+      "source_ref": "ll:supplier:4"
+    },
+    {
+      "external_ref": "LL-SUP-5",
+      "name": "Krishna Lubricants",
+      "source_ref": "ll:supplier:5"
+    },
+    {
+      "external_ref": "LL-SUP-6",
+      "name": "Hyderabad Tooling Co.",
+      "source_ref": "ll:supplier:6"
+    }
+  ],
+  "invoices": [
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/001",
+      "issue_date": "2026-01-10",
+      "due_date": "2026-02-09",
+      "currency": "INR",
+      "subtotal_paise": 17050000,
+      "tax_paise": 3069000,
+      "total_paise": 20119000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:1",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4000,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 16800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:1"
+        },
+        {
+          "description": "Handling & Service Fee",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 250000,
+          "line_total_paise": 250000,
+          "charge_type": "SERVICE_FEE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:2"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1007",
+      "issue_date": "2026-01-12",
+      "due_date": "2026-02-11",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:2",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6200000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:3"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0001",
+      "issue_date": "2026-01-17",
+      "due_date": "2026-02-01",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:3",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:4"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0001",
+      "issue_date": "2026-01-15",
+      "due_date": "2026-03-01",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:4",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:5"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-001",
+      "issue_date": "2026-01-19",
+      "due_date": "2026-02-18",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:5",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:6"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/001",
+      "issue_date": "2026-01-22",
+      "due_date": "2026-02-21",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:6",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:7"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/002",
+      "issue_date": "2026-02-10",
+      "due_date": "2026-03-12",
+      "currency": "INR",
+      "subtotal_paise": 21000000,
+      "tax_paise": 3780000,
+      "total_paise": 24780000,
+      "status": "paid",
+      "notes": "Credit lines: Credit note CN-114 - reversal of Jan handling fee (-250000 paise)",
+      "source_ref": "ll:sinv:7",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 5000,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 21000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:8"
+        },
+        {
+          "description": "Handling & Service Fee",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 250000,
+          "line_total_paise": 250000,
+          "charge_type": "SERVICE_FEE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:10"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1014",
+      "issue_date": "2026-02-12",
+      "due_date": "2026-03-14",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:8",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6200000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:11"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0002",
+      "issue_date": "2026-02-17",
+      "due_date": "2026-03-04",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:9",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:12"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0002",
+      "issue_date": "2026-02-15",
+      "due_date": "2026-04-01",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:10",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:13"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-002",
+      "issue_date": "2026-02-19",
+      "due_date": "2026-03-21",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:11",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:14"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/002",
+      "issue_date": "2026-02-22",
+      "due_date": "2026-03-24",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:12",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:15"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/003",
+      "issue_date": "2026-03-11",
+      "due_date": "2026-04-10",
+      "currency": "INR",
+      "subtotal_paise": 20860000,
+      "tax_paise": 3754800,
+      "total_paise": 24614800,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:13",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4900,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 20580000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:16"
+        },
+        {
+          "description": "Facility Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 280000,
+          "line_total_paise": 280000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:17"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1021",
+      "issue_date": "2026-03-12",
+      "due_date": "2026-04-11",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:14",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6200000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:18"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0003",
+      "issue_date": "2026-03-18",
+      "due_date": "2026-04-02",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:15",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:19"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0003",
+      "issue_date": "2026-03-15",
+      "due_date": "2026-04-29",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:16",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:20"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-003",
+      "issue_date": "2026-03-20",
+      "due_date": "2026-04-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:17",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:21"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/003",
+      "issue_date": "2026-03-28",
+      "due_date": "2026-04-27",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:18",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:22"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/004",
+      "issue_date": "2026-04-10",
+      "due_date": "2026-05-10",
+      "currency": "INR",
+      "subtotal_paise": 18480000,
+      "tax_paise": 3326400,
+      "total_paise": 21806400,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:19",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4400,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 18480000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:23"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1028",
+      "issue_date": "2026-04-13",
+      "due_date": "2026-05-13",
+      "currency": "INR",
+      "subtotal_paise": 63500000,
+      "tax_paise": 11430000,
+      "total_paise": 74930000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:20",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6350000,
+          "line_total_paise": 63500000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:24"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0004",
+      "issue_date": "2026-04-17",
+      "due_date": "2026-05-02",
+      "currency": "INR",
+      "subtotal_paise": 1890000,
+      "tax_paise": 340200,
+      "total_paise": 2230200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:21",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:25"
+        },
+        {
+          "description": "Fuel Adjustment Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 90000,
+          "line_total_paise": 90000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:26"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0004",
+      "issue_date": "2026-04-15",
+      "due_date": "2026-05-30",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:22",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:27"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-004",
+      "issue_date": "2026-04-19",
+      "due_date": "2026-05-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:23",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:28"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/004",
+      "issue_date": "2026-04-22",
+      "due_date": "2026-05-22",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:24",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:29"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/005",
+      "issue_date": "2026-05-10",
+      "due_date": "2026-06-09",
+      "currency": "INR",
+      "subtotal_paise": 18340000,
+      "tax_paise": 3301200,
+      "total_paise": 21641200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:25",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4300,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 18060000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:30"
+        },
+        {
+          "description": "Facility Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 280000,
+          "line_total_paise": 280000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:31"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1035",
+      "issue_date": "2026-05-12",
+      "due_date": "2026-06-11",
+      "currency": "INR",
+      "subtotal_paise": 63500000,
+      "tax_paise": 11430000,
+      "total_paise": 74930000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:26",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6350000,
+          "line_total_paise": 63500000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:32"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0005",
+      "issue_date": "2026-05-17",
+      "due_date": "2026-06-01",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:27",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:33"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0005",
+      "issue_date": "2026-05-16",
+      "due_date": "2026-06-30",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:28",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:34"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-005",
+      "issue_date": "2026-05-20",
+      "due_date": "2026-06-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:29",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:35"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/005",
+      "issue_date": "2026-05-22",
+      "due_date": "2026-06-21",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:30",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:36"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/006",
+      "issue_date": "2026-06-11",
+      "due_date": "2026-07-11",
+      "currency": "INR",
+      "subtotal_paise": 18900000,
+      "tax_paise": 3402000,
+      "total_paise": 22302000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:31",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4500,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 18900000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:37"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1042",
+      "issue_date": "2026-06-12",
+      "due_date": "2026-07-12",
+      "currency": "INR",
+      "subtotal_paise": 63500000,
+      "tax_paise": 11430000,
+      "total_paise": 74930000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:32",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6350000,
+          "line_total_paise": 63500000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:38"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0006",
+      "issue_date": "2026-06-17",
+      "due_date": "2026-07-02",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:33",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:39"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0006-A",
+      "issue_date": "2026-06-19",
+      "due_date": "2026-07-04",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:34",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:40"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0006",
+      "issue_date": "2026-06-15",
+      "due_date": "2026-07-30",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:35",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:41"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-006",
+      "issue_date": "2026-06-19",
+      "due_date": "2026-07-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:36",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:42"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/006",
+      "issue_date": "2026-06-22",
+      "due_date": "2026-07-22",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:37",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:43"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/007",
+      "issue_date": "2026-07-10",
+      "due_date": "2026-08-09",
+      "currency": "INR",
+      "subtotal_paise": 17080000,
+      "tax_paise": 3074400,
+      "total_paise": 20154400,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:38",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4000,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 16800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:44"
+        },
+        {
+          "description": "Facility Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 280000,
+          "line_total_paise": 280000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:45"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1049",
+      "issue_date": "2026-07-12",
+      "due_date": "2026-08-11",
+      "currency": "INR",
+      "subtotal_paise": 64200000,
+      "tax_paise": 11556000,
+      "total_paise": 75756000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:39",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6420000,
+          "line_total_paise": 64200000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:46"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0007",
+      "issue_date": "2026-07-17",
+      "due_date": "2026-08-01",
+      "currency": "INR",
+      "subtotal_paise": 0,
+      "tax_paise": 0,
+      "total_paise": 0,
+      "status": "paid",
+      "notes": "Credit lines: Adjustment - duplicate invoice CL/2026/0006-A (-1800000 paise)",
+      "source_ref": "ll:sinv:40",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:47"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0007",
+      "issue_date": "2026-07-15",
+      "due_date": "2026-08-29",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:41",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:49"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-007",
+      "issue_date": "2026-07-19",
+      "due_date": "2026-08-18",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:42",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:50"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/007",
+      "issue_date": "2026-07-22",
+      "due_date": "2026-08-21",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:43",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:51"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/008",
+      "issue_date": "2026-08-11",
+      "due_date": "2026-09-10",
+      "currency": "INR",
+      "subtotal_paise": 18480000,
+      "tax_paise": 3326400,
+      "total_paise": 21806400,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:44",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4400,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 18480000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:52"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1056",
+      "issue_date": "2026-08-01",
+      "due_date": "2026-08-31",
+      "currency": "INR",
+      "subtotal_paise": 64200000,
+      "tax_paise": 11556000,
+      "total_paise": 75756000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:45",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6420000,
+          "line_total_paise": 64200000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:53"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0008",
+      "issue_date": "2026-08-17",
+      "due_date": "2026-09-01",
+      "currency": "INR",
+      "subtotal_paise": 1890000,
+      "tax_paise": 340200,
+      "total_paise": 2230200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:46",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:54"
+        },
+        {
+          "description": "Fuel Adjustment Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 90000,
+          "line_total_paise": 90000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:55"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0008",
+      "issue_date": "2026-08-15",
+      "due_date": "2026-09-29",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:47",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:56"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-008",
+      "issue_date": "2026-08-19",
+      "due_date": "2026-09-18",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:48",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:57"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/008",
+      "issue_date": "2026-08-22",
+      "due_date": "2026-09-21",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:49",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:58"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/009",
+      "issue_date": "2026-09-10",
+      "due_date": "2026-10-10",
+      "currency": "INR",
+      "subtotal_paise": 17940000,
+      "tax_paise": 3229200,
+      "total_paise": 21169200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:50",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4200,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 17640000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:59"
+        },
+        {
+          "description": "Facility Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 300000,
+          "line_total_paise": 300000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:60"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1063",
+      "issue_date": "2026-09-22",
+      "due_date": "2026-10-22",
+      "currency": "INR",
+      "subtotal_paise": 64200000,
+      "tax_paise": 11556000,
+      "total_paise": 75756000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:51",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6420000,
+          "line_total_paise": 64200000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:61"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0009",
+      "issue_date": "2026-09-17",
+      "due_date": "2026-10-02",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:52",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:62"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0009",
+      "issue_date": "2026-09-15",
+      "due_date": "2026-10-30",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:53",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:63"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-009",
+      "issue_date": "2026-09-19",
+      "due_date": "2026-10-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:54",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:64"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/009",
+      "issue_date": "2026-09-23",
+      "due_date": "2026-10-23",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:55",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:65"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/010",
+      "issue_date": "2026-10-10",
+      "due_date": "2026-11-09",
+      "currency": "INR",
+      "subtotal_paise": 17220000,
+      "tax_paise": 3099600,
+      "total_paise": 20319600,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:56",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4100,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 17220000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:66"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1070",
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "currency": "INR",
+      "subtotal_paise": 65000000,
+      "tax_paise": 11700000,
+      "total_paise": 76700000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:57",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6500000,
+          "line_total_paise": 65000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:67"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0010",
+      "issue_date": "2026-10-17",
+      "due_date": "2026-11-01",
+      "currency": "INR",
+      "subtotal_paise": 1890000,
+      "tax_paise": 340200,
+      "total_paise": 2230200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:58",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:68"
+        },
+        {
+          "description": "Fuel Adjustment Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 90000,
+          "line_total_paise": 90000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:69"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0010",
+      "issue_date": "2026-10-15",
+      "due_date": "2026-11-29",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:59",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:70"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-010",
+      "issue_date": "2026-10-19",
+      "due_date": "2026-11-18",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:60",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:71"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/010",
+      "issue_date": "2026-11-03",
+      "due_date": "2026-12-03",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:61",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:72"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/011",
+      "issue_date": "2026-11-10",
+      "due_date": "2026-12-10",
+      "currency": "INR",
+      "subtotal_paise": 20040000,
+      "tax_paise": 3607200,
+      "total_paise": 23647200,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:62",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4700,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 19740000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:73"
+        },
+        {
+          "description": "Facility Surcharge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 300000,
+          "line_total_paise": 300000,
+          "charge_type": "SURCHARGE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:74"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1077",
+      "issue_date": "2026-11-12",
+      "due_date": "2026-12-12",
+      "currency": "INR",
+      "subtotal_paise": 65000000,
+      "tax_paise": 11700000,
+      "total_paise": 76700000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:63",
+      "items": [
+        {
+          "description": "MS round bar",
+          "quantity": 10,
+          "expected_unit_price_paise": 6200000,
+          "actual_unit_price_paise": 6500000,
+          "line_total_paise": 65000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:75"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0011",
+      "issue_date": "2026-11-17",
+      "due_date": "2026-12-02",
+      "currency": "INR",
+      "subtotal_paise": 1800000,
+      "tax_paise": 324000,
+      "total_paise": 2124000,
+      "status": "paid",
+      "notes": null,
+      "source_ref": "ll:sinv:64",
+      "items": [
+        {
+          "description": "Freight Hyderabad-Pune (per trip)",
+          "quantity": 1,
+          "expected_unit_price_paise": 1800000,
+          "actual_unit_price_paise": 1800000,
+          "line_total_paise": 1800000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:76"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0011",
+      "issue_date": "2026-11-15",
+      "due_date": "2026-12-30",
+      "currency": "INR",
+      "subtotal_paise": 62000000,
+      "tax_paise": 11160000,
+      "total_paise": 73160000,
+      "status": "open",
+      "notes": null,
+      "source_ref": "ll:sinv:65",
+      "items": [
+        {
+          "description": "Relay assembly",
+          "quantity": 2000,
+          "expected_unit_price_paise": 31000,
+          "actual_unit_price_paise": 31000,
+          "line_total_paise": 62000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:77"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-011",
+      "issue_date": "2026-11-19",
+      "due_date": "2026-12-19",
+      "currency": "INR",
+      "subtotal_paise": 5040000,
+      "tax_paise": 907200,
+      "total_paise": 5947200,
+      "status": "open",
+      "notes": null,
+      "source_ref": "ll:sinv:66",
+      "items": [
+        {
+          "description": "Cutting oil",
+          "quantity": 6,
+          "expected_unit_price_paise": 840000,
+          "actual_unit_price_paise": 840000,
+          "line_total_paise": 5040000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:78"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/011",
+      "issue_date": "2026-11-22",
+      "due_date": "2026-12-22",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 1800000,
+      "total_paise": 11800000,
+      "status": "open",
+      "notes": null,
+      "source_ref": "ll:sinv:67",
+      "items": [
+        {
+          "description": "Carbide insert pack",
+          "quantity": 8,
+          "expected_unit_price_paise": 1250000,
+          "actual_unit_price_paise": 1250000,
+          "line_total_paise": 10000000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:79"
+        }
+      ]
+    },
+    {
+      "direction": "PAYABLE",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/012",
+      "issue_date": "2026-12-14",
+      "due_date": "2027-01-13",
+      "currency": "INR",
+      "subtotal_paise": 19630000,
+      "tax_paise": 3533400,
+      "total_paise": 23163400,
+      "status": "open",
+      "notes": "Source status: pending_review",
+      "source_ref": "ll:sinv:68",
+      "items": [
+        {
+          "description": "5-ply carton box (std)",
+          "quantity": 4600,
+          "expected_unit_price_paise": 4200,
+          "actual_unit_price_paise": 4200,
+          "line_total_paise": 19320000,
+          "charge_type": "NORMAL",
+          "is_discrepancy_flag": false,
+          "source_ref": "ll:invline:80"
+        },
+        {
+          "description": "Service Handling Charge",
+          "quantity": 1,
+          "expected_unit_price_paise": 0,
+          "actual_unit_price_paise": 310000,
+          "line_total_paise": 310000,
+          "charge_type": "SERVICE_FEE",
+          "is_discrepancy_flag": true,
+          "source_ref": "ll:invline:81"
+        }
+      ]
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0001",
+      "issue_date": "2026-01-16",
+      "due_date": "2026-02-15",
+      "currency": "INR",
+      "subtotal_paise": 27000000,
+      "tax_paise": 0,
+      "total_paise": 27000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:1"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0002",
+      "issue_date": "2026-01-05",
+      "due_date": "2026-02-04",
+      "currency": "INR",
+      "subtotal_paise": 29000000,
+      "tax_paise": 0,
+      "total_paise": 29000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:2"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0003",
+      "issue_date": "2026-01-09",
+      "due_date": "2026-02-08",
+      "currency": "INR",
+      "subtotal_paise": 17000000,
+      "tax_paise": 0,
+      "total_paise": 17000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:3"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0004",
+      "issue_date": "2026-01-12",
+      "due_date": "2026-02-11",
+      "currency": "INR",
+      "subtotal_paise": 34000000,
+      "tax_paise": 0,
+      "total_paise": 34000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:4"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0005",
+      "issue_date": "2026-01-20",
+      "due_date": "2026-02-19",
+      "currency": "INR",
+      "subtotal_paise": 13000000,
+      "tax_paise": 0,
+      "total_paise": 13000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:5"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0006",
+      "issue_date": "2026-01-25",
+      "due_date": "2026-02-24",
+      "currency": "INR",
+      "subtotal_paise": 13000000,
+      "tax_paise": 0,
+      "total_paise": 13000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:6"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0007",
+      "issue_date": "2026-02-16",
+      "due_date": "2026-03-18",
+      "currency": "INR",
+      "subtotal_paise": 24000000,
+      "tax_paise": 0,
+      "total_paise": 24000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:7"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0008",
+      "issue_date": "2026-02-05",
+      "due_date": "2026-03-07",
+      "currency": "INR",
+      "subtotal_paise": 29500000,
+      "tax_paise": 0,
+      "total_paise": 29500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:8"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0009",
+      "issue_date": "2026-02-09",
+      "due_date": "2026-03-11",
+      "currency": "INR",
+      "subtotal_paise": 21000000,
+      "tax_paise": 0,
+      "total_paise": 21000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:9"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0010",
+      "issue_date": "2026-02-12",
+      "due_date": "2026-03-14",
+      "currency": "INR",
+      "subtotal_paise": 25500000,
+      "tax_paise": 0,
+      "total_paise": 25500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:10"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0011",
+      "issue_date": "2026-02-20",
+      "due_date": "2026-03-22",
+      "currency": "INR",
+      "subtotal_paise": 15500000,
+      "tax_paise": 0,
+      "total_paise": 15500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:11"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0012",
+      "issue_date": "2026-02-25",
+      "due_date": "2026-03-27",
+      "currency": "INR",
+      "subtotal_paise": 11500000,
+      "tax_paise": 0,
+      "total_paise": 11500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:12"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0013",
+      "issue_date": "2026-03-16",
+      "due_date": "2026-04-15",
+      "currency": "INR",
+      "subtotal_paise": 33500000,
+      "tax_paise": 0,
+      "total_paise": 33500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:13"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0014",
+      "issue_date": "2026-03-05",
+      "due_date": "2026-04-04",
+      "currency": "INR",
+      "subtotal_paise": 21500000,
+      "tax_paise": 0,
+      "total_paise": 21500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:14"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0015",
+      "issue_date": "2026-03-09",
+      "due_date": "2026-04-08",
+      "currency": "INR",
+      "subtotal_paise": 19000000,
+      "tax_paise": 0,
+      "total_paise": 19000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:15"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0016",
+      "issue_date": "2026-03-12",
+      "due_date": "2026-04-11",
+      "currency": "INR",
+      "subtotal_paise": 19500000,
+      "tax_paise": 0,
+      "total_paise": 19500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:16"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0017",
+      "issue_date": "2026-03-20",
+      "due_date": "2026-04-19",
+      "currency": "INR",
+      "subtotal_paise": 19000000,
+      "tax_paise": 0,
+      "total_paise": 19000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:17"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0018",
+      "issue_date": "2026-03-25",
+      "due_date": "2026-04-24",
+      "currency": "INR",
+      "subtotal_paise": 10500000,
+      "tax_paise": 0,
+      "total_paise": 10500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:18"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0019",
+      "issue_date": "2026-04-16",
+      "due_date": "2026-05-16",
+      "currency": "INR",
+      "subtotal_paise": 30500000,
+      "tax_paise": 0,
+      "total_paise": 30500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:19"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0020",
+      "issue_date": "2026-04-05",
+      "due_date": "2026-05-05",
+      "currency": "INR",
+      "subtotal_paise": 28500000,
+      "tax_paise": 0,
+      "total_paise": 28500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:20"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0021",
+      "issue_date": "2026-04-09",
+      "due_date": "2026-05-09",
+      "currency": "INR",
+      "subtotal_paise": 15500000,
+      "tax_paise": 0,
+      "total_paise": 15500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:21"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0022",
+      "issue_date": "2026-04-12",
+      "due_date": "2026-05-12",
+      "currency": "INR",
+      "subtotal_paise": 24000000,
+      "tax_paise": 0,
+      "total_paise": 24000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:22"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0023",
+      "issue_date": "2026-04-20",
+      "due_date": "2026-05-20",
+      "currency": "INR",
+      "subtotal_paise": 16000000,
+      "tax_paise": 0,
+      "total_paise": 16000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:23"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0024",
+      "issue_date": "2026-04-25",
+      "due_date": "2026-05-25",
+      "currency": "INR",
+      "subtotal_paise": 16500000,
+      "tax_paise": 0,
+      "total_paise": 16500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:24"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0025",
+      "issue_date": "2026-05-16",
+      "due_date": "2026-06-15",
+      "currency": "INR",
+      "subtotal_paise": 28500000,
+      "tax_paise": 0,
+      "total_paise": 28500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:25"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0026",
+      "issue_date": "2026-05-05",
+      "due_date": "2026-06-04",
+      "currency": "INR",
+      "subtotal_paise": 18500000,
+      "tax_paise": 0,
+      "total_paise": 18500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:26"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0027",
+      "issue_date": "2026-05-09",
+      "due_date": "2026-06-08",
+      "currency": "INR",
+      "subtotal_paise": 19000000,
+      "tax_paise": 0,
+      "total_paise": 19000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:27"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0028",
+      "issue_date": "2026-05-12",
+      "due_date": "2026-06-11",
+      "currency": "INR",
+      "subtotal_paise": 21000000,
+      "tax_paise": 0,
+      "total_paise": 21000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:28"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0029",
+      "issue_date": "2026-05-20",
+      "due_date": "2026-06-19",
+      "currency": "INR",
+      "subtotal_paise": 19000000,
+      "tax_paise": 0,
+      "total_paise": 19000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:29"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0030",
+      "issue_date": "2026-05-25",
+      "due_date": "2026-06-24",
+      "currency": "INR",
+      "subtotal_paise": 11000000,
+      "tax_paise": 0,
+      "total_paise": 11000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:30"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0031",
+      "issue_date": "2026-06-16",
+      "due_date": "2026-07-16",
+      "currency": "INR",
+      "subtotal_paise": 25000000,
+      "tax_paise": 0,
+      "total_paise": 25000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:31"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0032",
+      "issue_date": "2026-06-05",
+      "due_date": "2026-07-05",
+      "currency": "INR",
+      "subtotal_paise": 22500000,
+      "tax_paise": 0,
+      "total_paise": 22500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:32"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0033",
+      "issue_date": "2026-06-09",
+      "due_date": "2026-07-09",
+      "currency": "INR",
+      "subtotal_paise": 15000000,
+      "tax_paise": 0,
+      "total_paise": 15000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:33"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0034",
+      "issue_date": "2026-06-12",
+      "due_date": "2026-07-12",
+      "currency": "INR",
+      "subtotal_paise": 30500000,
+      "tax_paise": 0,
+      "total_paise": 30500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:34"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0035",
+      "issue_date": "2026-06-20",
+      "due_date": "2026-07-20",
+      "currency": "INR",
+      "subtotal_paise": 11500000,
+      "tax_paise": 0,
+      "total_paise": 11500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:35"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0036",
+      "issue_date": "2026-06-25",
+      "due_date": "2026-07-25",
+      "currency": "INR",
+      "subtotal_paise": 10000000,
+      "tax_paise": 0,
+      "total_paise": 10000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:36"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0037",
+      "issue_date": "2026-07-16",
+      "due_date": "2026-08-15",
+      "currency": "INR",
+      "subtotal_paise": 48000000,
+      "tax_paise": 0,
+      "total_paise": 48000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:37"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0038",
+      "issue_date": "2026-07-05",
+      "due_date": "2026-08-04",
+      "currency": "INR",
+      "subtotal_paise": 27500000,
+      "tax_paise": 0,
+      "total_paise": 27500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:38"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0039",
+      "issue_date": "2026-07-09",
+      "due_date": "2026-08-08",
+      "currency": "INR",
+      "subtotal_paise": 16500000,
+      "tax_paise": 0,
+      "total_paise": 16500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:39"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0040",
+      "issue_date": "2026-07-12",
+      "due_date": "2026-08-11",
+      "currency": "INR",
+      "subtotal_paise": 33500000,
+      "tax_paise": 0,
+      "total_paise": 33500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:40"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0041",
+      "issue_date": "2026-07-20",
+      "due_date": "2026-08-19",
+      "currency": "INR",
+      "subtotal_paise": 12000000,
+      "tax_paise": 0,
+      "total_paise": 12000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:41"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0042",
+      "issue_date": "2026-07-25",
+      "due_date": "2026-08-24",
+      "currency": "INR",
+      "subtotal_paise": 13000000,
+      "tax_paise": 0,
+      "total_paise": 13000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:42"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0043",
+      "issue_date": "2026-08-16",
+      "due_date": "2026-09-15",
+      "currency": "INR",
+      "subtotal_paise": 38500000,
+      "tax_paise": 0,
+      "total_paise": 38500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:43"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0044",
+      "issue_date": "2026-08-05",
+      "due_date": "2026-09-04",
+      "currency": "INR",
+      "subtotal_paise": 23500000,
+      "tax_paise": 0,
+      "total_paise": 23500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:44"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0045",
+      "issue_date": "2026-08-09",
+      "due_date": "2026-09-08",
+      "currency": "INR",
+      "subtotal_paise": 23500000,
+      "tax_paise": 0,
+      "total_paise": 23500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:45"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0046",
+      "issue_date": "2026-08-12",
+      "due_date": "2026-09-11",
+      "currency": "INR",
+      "subtotal_paise": 19500000,
+      "tax_paise": 0,
+      "total_paise": 19500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:46"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0047",
+      "issue_date": "2026-08-20",
+      "due_date": "2026-09-19",
+      "currency": "INR",
+      "subtotal_paise": 18000000,
+      "tax_paise": 0,
+      "total_paise": 18000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:47"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0048",
+      "issue_date": "2026-08-25",
+      "due_date": "2026-09-24",
+      "currency": "INR",
+      "subtotal_paise": 18000000,
+      "tax_paise": 0,
+      "total_paise": 18000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:48"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0049",
+      "issue_date": "2026-09-16",
+      "due_date": "2026-10-16",
+      "currency": "INR",
+      "subtotal_paise": 25000000,
+      "tax_paise": 0,
+      "total_paise": 25000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:49"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0050",
+      "issue_date": "2026-09-05",
+      "due_date": "2026-10-05",
+      "currency": "INR",
+      "subtotal_paise": 23000000,
+      "tax_paise": 0,
+      "total_paise": 23000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:50"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0051",
+      "issue_date": "2026-09-09",
+      "due_date": "2026-10-09",
+      "currency": "INR",
+      "subtotal_paise": 14500000,
+      "tax_paise": 0,
+      "total_paise": 14500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:51"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0052",
+      "issue_date": "2026-09-12",
+      "due_date": "2026-10-12",
+      "currency": "INR",
+      "subtotal_paise": 20000000,
+      "tax_paise": 0,
+      "total_paise": 20000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:52"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0053",
+      "issue_date": "2026-09-20",
+      "due_date": "2026-10-20",
+      "currency": "INR",
+      "subtotal_paise": 12500000,
+      "tax_paise": 0,
+      "total_paise": 12500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:53"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0054",
+      "issue_date": "2026-09-25",
+      "due_date": "2026-10-25",
+      "currency": "INR",
+      "subtotal_paise": 11500000,
+      "tax_paise": 0,
+      "total_paise": 11500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:54"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0055",
+      "issue_date": "2026-10-16",
+      "due_date": "2026-11-15",
+      "currency": "INR",
+      "subtotal_paise": 36000000,
+      "tax_paise": 0,
+      "total_paise": 36000000,
+      "status": "overdue",
+      "source_ref": "ll:cinv:55"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0056",
+      "issue_date": "2026-10-05",
+      "due_date": "2026-11-04",
+      "currency": "INR",
+      "subtotal_paise": 24500000,
+      "tax_paise": 0,
+      "total_paise": 24500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:56"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0057",
+      "issue_date": "2026-10-09",
+      "due_date": "2026-11-08",
+      "currency": "INR",
+      "subtotal_paise": 21500000,
+      "tax_paise": 0,
+      "total_paise": 21500000,
+      "status": "paid",
+      "source_ref": "ll:cinv:57"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0058",
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "currency": "INR",
+      "subtotal_paise": 31000000,
+      "tax_paise": 0,
+      "total_paise": 31000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:58"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0059",
+      "issue_date": "2026-10-20",
+      "due_date": "2026-11-19",
+      "currency": "INR",
+      "subtotal_paise": 18000000,
+      "tax_paise": 0,
+      "total_paise": 18000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:59"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0060",
+      "issue_date": "2026-10-25",
+      "due_date": "2026-11-24",
+      "currency": "INR",
+      "subtotal_paise": 14000000,
+      "tax_paise": 0,
+      "total_paise": 14000000,
+      "status": "paid",
+      "source_ref": "ll:cinv:60"
+    },
+    {
+      "direction": "RECEIVABLE",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0061",
+      "issue_date": "2026-11-12",
+      "due_date": "2026-12-12",
+      "currency": "INR",
+      "subtotal_paise": 26500000,
+      "tax_paise": 0,
+      "total_paise": 26500000,
+      "status": "overdue",
+      "source_ref": "ll:cinv:61"
+    }
+  ],
+  "payments": [
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/001",
+      "amount_paise": 20119000,
+      "payment_date": "2026-02-12",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-1",
+      "notes": null,
+      "source_ref": "ll:spay:1"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1007",
+      "amount_paise": 73160000,
+      "payment_date": "2026-02-10",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-2",
+      "notes": null,
+      "source_ref": "ll:spay:2"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0001",
+      "amount_paise": 2124000,
+      "payment_date": "2026-02-04",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-3",
+      "notes": null,
+      "source_ref": "ll:spay:3"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0001",
+      "amount_paise": 73160000,
+      "payment_date": "2026-03-02",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-4",
+      "notes": null,
+      "source_ref": "ll:spay:4"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-001",
+      "amount_paise": 5947200,
+      "payment_date": "2026-02-17",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-5",
+      "notes": null,
+      "source_ref": "ll:spay:5"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/001",
+      "amount_paise": 11800000,
+      "payment_date": "2026-02-19",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-6",
+      "notes": null,
+      "source_ref": "ll:spay:6"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/002",
+      "amount_paise": 24780000,
+      "payment_date": "2026-03-15",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-7",
+      "notes": "Paid under protest - handling fee disputed",
+      "source_ref": "ll:spay:7"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1014",
+      "amount_paise": 73160000,
+      "payment_date": "2026-03-15",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-8",
+      "notes": null,
+      "source_ref": "ll:spay:8"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0002",
+      "amount_paise": 2124000,
+      "payment_date": "2026-03-02",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-9",
+      "notes": null,
+      "source_ref": "ll:spay:9"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0002",
+      "amount_paise": 73160000,
+      "payment_date": "2026-04-01",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-10",
+      "notes": null,
+      "source_ref": "ll:spay:10"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-002",
+      "amount_paise": 5947200,
+      "payment_date": "2026-03-21",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-11",
+      "notes": null,
+      "source_ref": "ll:spay:11"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/002",
+      "amount_paise": 11800000,
+      "payment_date": "2026-03-22",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-12",
+      "notes": null,
+      "source_ref": "ll:spay:12"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/003",
+      "amount_paise": 24614800,
+      "payment_date": "2026-04-10",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-13",
+      "notes": null,
+      "source_ref": "ll:spay:13"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1021",
+      "amount_paise": 73160000,
+      "payment_date": "2026-04-13",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-14",
+      "notes": null,
+      "source_ref": "ll:spay:14"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0003",
+      "amount_paise": 2124000,
+      "payment_date": "2026-04-03",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-15",
+      "notes": null,
+      "source_ref": "ll:spay:15"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0003",
+      "amount_paise": 73160000,
+      "payment_date": "2026-05-02",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-16",
+      "notes": null,
+      "source_ref": "ll:spay:16"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-003",
+      "amount_paise": 5947200,
+      "payment_date": "2026-04-19",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-17",
+      "notes": null,
+      "source_ref": "ll:spay:17"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/003",
+      "amount_paise": 11800000,
+      "payment_date": "2026-04-25",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-18",
+      "notes": null,
+      "source_ref": "ll:spay:18"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/004",
+      "amount_paise": 21806400,
+      "payment_date": "2026-05-08",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-19",
+      "notes": null,
+      "source_ref": "ll:spay:19"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1028",
+      "amount_paise": 74930000,
+      "payment_date": "2026-05-14",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-20",
+      "notes": null,
+      "source_ref": "ll:spay:20"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0004",
+      "amount_paise": 2230200,
+      "payment_date": "2026-05-02",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-21",
+      "notes": null,
+      "source_ref": "ll:spay:21"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0004",
+      "amount_paise": 73160000,
+      "payment_date": "2026-05-29",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-22",
+      "notes": null,
+      "source_ref": "ll:spay:22"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-004",
+      "amount_paise": 5947200,
+      "payment_date": "2026-05-22",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-23",
+      "notes": null,
+      "source_ref": "ll:spay:23"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/004",
+      "amount_paise": 11800000,
+      "payment_date": "2026-05-25",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-24",
+      "notes": null,
+      "source_ref": "ll:spay:24"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/005",
+      "amount_paise": 21641200,
+      "payment_date": "2026-06-08",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-25",
+      "notes": null,
+      "source_ref": "ll:spay:25"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1035",
+      "amount_paise": 74930000,
+      "payment_date": "2026-06-14",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-26",
+      "notes": null,
+      "source_ref": "ll:spay:26"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0005",
+      "amount_paise": 2124000,
+      "payment_date": "2026-06-04",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-27",
+      "notes": null,
+      "source_ref": "ll:spay:27"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0005",
+      "amount_paise": 73160000,
+      "payment_date": "2026-06-28",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-28",
+      "notes": null,
+      "source_ref": "ll:spay:28"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-005",
+      "amount_paise": 5947200,
+      "payment_date": "2026-06-19",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-29",
+      "notes": null,
+      "source_ref": "ll:spay:29"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/005",
+      "amount_paise": 11800000,
+      "payment_date": "2026-06-20",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-30",
+      "notes": null,
+      "source_ref": "ll:spay:30"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/006",
+      "amount_paise": 22302000,
+      "payment_date": "2026-07-10",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-31",
+      "notes": null,
+      "source_ref": "ll:spay:31"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1042",
+      "amount_paise": 74930000,
+      "payment_date": "2026-07-15",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-32",
+      "notes": null,
+      "source_ref": "ll:spay:32"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0006",
+      "amount_paise": 2124000,
+      "payment_date": "2026-07-01",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-33",
+      "notes": null,
+      "source_ref": "ll:spay:33"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0006-A",
+      "amount_paise": 2124000,
+      "payment_date": "2026-07-03",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-34",
+      "notes": "Duplicate - paid twice in error",
+      "source_ref": "ll:spay:34"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0006",
+      "amount_paise": 73160000,
+      "payment_date": "2026-07-30",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-35",
+      "notes": null,
+      "source_ref": "ll:spay:35"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-006",
+      "amount_paise": 5947200,
+      "payment_date": "2026-07-21",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-36",
+      "notes": null,
+      "source_ref": "ll:spay:36"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/006",
+      "amount_paise": 11800000,
+      "payment_date": "2026-07-21",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-37",
+      "notes": null,
+      "source_ref": "ll:spay:37"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/007",
+      "amount_paise": 20154400,
+      "payment_date": "2026-08-07",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-38",
+      "notes": null,
+      "source_ref": "ll:spay:38"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1049",
+      "amount_paise": 75756000,
+      "payment_date": "2026-08-14",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-39",
+      "notes": null,
+      "source_ref": "ll:spay:39"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0007",
+      "amount_paise": 73160000,
+      "payment_date": "2026-08-30",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-41",
+      "notes": null,
+      "source_ref": "ll:spay:41"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-007",
+      "amount_paise": 5947200,
+      "payment_date": "2026-08-20",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-42",
+      "notes": null,
+      "source_ref": "ll:spay:42"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/007",
+      "amount_paise": 11800000,
+      "payment_date": "2026-08-19",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-43",
+      "notes": null,
+      "source_ref": "ll:spay:43"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/008",
+      "amount_paise": 21806400,
+      "payment_date": "2026-09-13",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-44",
+      "notes": null,
+      "source_ref": "ll:spay:44"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1056",
+      "amount_paise": 75756000,
+      "payment_date": "2026-09-18",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-45",
+      "notes": null,
+      "source_ref": "ll:spay:45"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0008",
+      "amount_paise": 2230200,
+      "payment_date": "2026-09-04",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-46",
+      "notes": null,
+      "source_ref": "ll:spay:46"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0008",
+      "amount_paise": 73160000,
+      "payment_date": "2026-10-01",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-47",
+      "notes": null,
+      "source_ref": "ll:spay:47"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-008",
+      "amount_paise": 5947200,
+      "payment_date": "2026-09-16",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-48",
+      "notes": null,
+      "source_ref": "ll:spay:48"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/008",
+      "amount_paise": 11800000,
+      "payment_date": "2026-09-24",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-49",
+      "notes": null,
+      "source_ref": "ll:spay:49"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/009",
+      "amount_paise": 21169200,
+      "payment_date": "2026-10-10",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-50",
+      "notes": null,
+      "source_ref": "ll:spay:50"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1063",
+      "amount_paise": 75756000,
+      "payment_date": "2026-10-24",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-51",
+      "notes": null,
+      "source_ref": "ll:spay:51"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0009",
+      "amount_paise": 2124000,
+      "payment_date": "2026-10-03",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-52",
+      "notes": null,
+      "source_ref": "ll:spay:52"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0009",
+      "amount_paise": 73160000,
+      "payment_date": "2026-10-30",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-53",
+      "notes": null,
+      "source_ref": "ll:spay:53"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-009",
+      "amount_paise": 5947200,
+      "payment_date": "2026-10-18",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-54",
+      "notes": null,
+      "source_ref": "ll:spay:54"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/009",
+      "amount_paise": 11800000,
+      "payment_date": "2026-10-21",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-55",
+      "notes": null,
+      "source_ref": "ll:spay:55"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/010",
+      "amount_paise": 20319600,
+      "payment_date": "2026-11-11",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-56",
+      "notes": null,
+      "source_ref": "ll:spay:56"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1070",
+      "amount_paise": 76700000,
+      "payment_date": "2026-11-12",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-57",
+      "notes": null,
+      "source_ref": "ll:spay:57"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0010",
+      "amount_paise": 2230200,
+      "payment_date": "2026-11-03",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-58",
+      "notes": null,
+      "source_ref": "ll:spay:58"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0010",
+      "amount_paise": 73160000,
+      "payment_date": "2026-11-28",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-59",
+      "notes": null,
+      "source_ref": "ll:spay:59"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-010",
+      "amount_paise": 5947200,
+      "payment_date": "2026-11-21",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-60",
+      "notes": null,
+      "source_ref": "ll:spay:60"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/010",
+      "amount_paise": 11800000,
+      "payment_date": "2026-12-04",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-61",
+      "notes": null,
+      "source_ref": "ll:spay:61"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/011",
+      "amount_paise": 23647200,
+      "payment_date": "2026-12-12",
+      "currency": "INR",
+      "method": "rtgs",
+      "reference": "LL-SPAY-62",
+      "notes": null,
+      "source_ref": "ll:spay:62"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1077",
+      "amount_paise": 76700000,
+      "payment_date": "2026-12-14",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-63",
+      "notes": null,
+      "source_ref": "ll:spay:63"
+    },
+    {
+      "direction": "PAID",
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0011",
+      "amount_paise": 2124000,
+      "payment_date": "2026-11-30",
+      "currency": "INR",
+      "method": "neft",
+      "reference": "LL-SPAY-64",
+      "notes": null,
+      "source_ref": "ll:spay:64"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0001",
+      "amount_paise": 27000000,
+      "payment_date": "2026-03-03",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-1",
+      "notes": null,
+      "source_ref": "ll:cpay:1"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0002",
+      "amount_paise": 29000000,
+      "payment_date": "2026-02-05",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-2",
+      "notes": null,
+      "source_ref": "ll:cpay:2"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0003",
+      "amount_paise": 17000000,
+      "payment_date": "2026-02-10",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-3",
+      "notes": null,
+      "source_ref": "ll:cpay:3"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0004",
+      "amount_paise": 34000000,
+      "payment_date": "2026-02-27",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-4",
+      "notes": null,
+      "source_ref": "ll:cpay:4"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0005",
+      "amount_paise": 13000000,
+      "payment_date": "2026-03-03",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-5",
+      "notes": null,
+      "source_ref": "ll:cpay:5"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0006",
+      "amount_paise": 13000000,
+      "payment_date": "2026-02-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-6",
+      "notes": null,
+      "source_ref": "ll:cpay:6"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0007",
+      "amount_paise": 24000000,
+      "payment_date": "2026-04-13",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-7",
+      "notes": null,
+      "source_ref": "ll:cpay:7"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0008",
+      "amount_paise": 29500000,
+      "payment_date": "2026-03-12",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-8",
+      "notes": null,
+      "source_ref": "ll:cpay:8"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0009",
+      "amount_paise": 21000000,
+      "payment_date": "2026-03-16",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-9",
+      "notes": null,
+      "source_ref": "ll:cpay:9"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0010",
+      "amount_paise": 25500000,
+      "payment_date": "2026-04-03",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-10",
+      "notes": null,
+      "source_ref": "ll:cpay:10"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0011",
+      "amount_paise": 15500000,
+      "payment_date": "2026-03-30",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-11",
+      "notes": null,
+      "source_ref": "ll:cpay:11"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0012",
+      "amount_paise": 11500000,
+      "payment_date": "2026-03-25",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-12",
+      "notes": null,
+      "source_ref": "ll:cpay:12"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0013",
+      "amount_paise": 33500000,
+      "payment_date": "2026-05-05",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-13",
+      "notes": null,
+      "source_ref": "ll:cpay:13"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0014",
+      "amount_paise": 21500000,
+      "payment_date": "2026-04-08",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-14",
+      "notes": null,
+      "source_ref": "ll:cpay:14"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0015",
+      "amount_paise": 19000000,
+      "payment_date": "2026-04-16",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-15",
+      "notes": null,
+      "source_ref": "ll:cpay:15"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0016",
+      "amount_paise": 19500000,
+      "payment_date": "2026-04-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-16",
+      "notes": null,
+      "source_ref": "ll:cpay:16"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0017",
+      "amount_paise": 19000000,
+      "payment_date": "2026-04-25",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-17",
+      "notes": null,
+      "source_ref": "ll:cpay:17"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0018",
+      "amount_paise": 10500000,
+      "payment_date": "2026-04-25",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-18",
+      "notes": null,
+      "source_ref": "ll:cpay:18"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0019",
+      "amount_paise": 30500000,
+      "payment_date": "2026-06-12",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-19",
+      "notes": null,
+      "source_ref": "ll:cpay:19"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0020",
+      "amount_paise": 28500000,
+      "payment_date": "2026-05-06",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-20",
+      "notes": null,
+      "source_ref": "ll:cpay:20"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0021",
+      "amount_paise": 15500000,
+      "payment_date": "2026-05-12",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-21",
+      "notes": null,
+      "source_ref": "ll:cpay:21"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0022",
+      "amount_paise": 24000000,
+      "payment_date": "2026-05-18",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-22",
+      "notes": null,
+      "source_ref": "ll:cpay:22"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0023",
+      "amount_paise": 16000000,
+      "payment_date": "2026-05-27",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-23",
+      "notes": null,
+      "source_ref": "ll:cpay:23"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0024",
+      "amount_paise": 16500000,
+      "payment_date": "2026-05-24",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-24",
+      "notes": null,
+      "source_ref": "ll:cpay:24"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0025",
+      "amount_paise": 28500000,
+      "payment_date": "2026-07-07",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-25",
+      "notes": null,
+      "source_ref": "ll:cpay:25"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0026",
+      "amount_paise": 18500000,
+      "payment_date": "2026-06-05",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-26",
+      "notes": null,
+      "source_ref": "ll:cpay:26"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0027",
+      "amount_paise": 19000000,
+      "payment_date": "2026-06-16",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-27",
+      "notes": null,
+      "source_ref": "ll:cpay:27"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0028",
+      "amount_paise": 21000000,
+      "payment_date": "2026-06-25",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-28",
+      "notes": null,
+      "source_ref": "ll:cpay:28"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0029",
+      "amount_paise": 19000000,
+      "payment_date": "2026-06-24",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-29",
+      "notes": null,
+      "source_ref": "ll:cpay:29"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0030",
+      "amount_paise": 11000000,
+      "payment_date": "2026-06-23",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-30",
+      "notes": null,
+      "source_ref": "ll:cpay:30"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0031",
+      "amount_paise": 25000000,
+      "payment_date": "2026-08-06",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-31",
+      "notes": null,
+      "source_ref": "ll:cpay:31"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0032",
+      "amount_paise": 22500000,
+      "payment_date": "2026-07-09",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-32",
+      "notes": null,
+      "source_ref": "ll:cpay:32"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0033",
+      "amount_paise": 15000000,
+      "payment_date": "2026-07-17",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-33",
+      "notes": null,
+      "source_ref": "ll:cpay:33"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0034",
+      "amount_paise": 30500000,
+      "payment_date": "2026-07-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-34",
+      "notes": null,
+      "source_ref": "ll:cpay:34"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0035",
+      "amount_paise": 11500000,
+      "payment_date": "2026-07-31",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-35",
+      "notes": null,
+      "source_ref": "ll:cpay:35"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0036",
+      "amount_paise": 10000000,
+      "payment_date": "2026-07-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-36",
+      "notes": null,
+      "source_ref": "ll:cpay:36"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0037",
+      "amount_paise": 20000000,
+      "payment_date": "2026-09-16",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-37",
+      "notes": "Part payment after owner's call on 10 Sep",
+      "source_ref": "ll:cpay:37"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0037",
+      "amount_paise": 28000000,
+      "payment_date": "2026-09-20",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-38",
+      "notes": "Balance payment",
+      "source_ref": "ll:cpay:38"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0038",
+      "amount_paise": 27500000,
+      "payment_date": "2026-08-08",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-39",
+      "notes": null,
+      "source_ref": "ll:cpay:39"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0039",
+      "amount_paise": 16500000,
+      "payment_date": "2026-08-13",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-40",
+      "notes": null,
+      "source_ref": "ll:cpay:40"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0040",
+      "amount_paise": 33500000,
+      "payment_date": "2026-08-27",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-41",
+      "notes": null,
+      "source_ref": "ll:cpay:41"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0041",
+      "amount_paise": 12000000,
+      "payment_date": "2026-08-28",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-42",
+      "notes": null,
+      "source_ref": "ll:cpay:42"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0042",
+      "amount_paise": 13000000,
+      "payment_date": "2026-08-22",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-43",
+      "notes": null,
+      "source_ref": "ll:cpay:43"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0043",
+      "amount_paise": 38500000,
+      "payment_date": "2026-10-11",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-44",
+      "notes": null,
+      "source_ref": "ll:cpay:44"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0044",
+      "amount_paise": 23500000,
+      "payment_date": "2026-09-05",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-45",
+      "notes": null,
+      "source_ref": "ll:cpay:45"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0045",
+      "amount_paise": 23500000,
+      "payment_date": "2026-09-12",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-46",
+      "notes": null,
+      "source_ref": "ll:cpay:46"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0046",
+      "amount_paise": 19500000,
+      "payment_date": "2026-09-25",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-47",
+      "notes": null,
+      "source_ref": "ll:cpay:47"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0047",
+      "amount_paise": 18000000,
+      "payment_date": "2026-10-01",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-48",
+      "notes": null,
+      "source_ref": "ll:cpay:48"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0048",
+      "amount_paise": 18000000,
+      "payment_date": "2026-09-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-49",
+      "notes": null,
+      "source_ref": "ll:cpay:49"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0049",
+      "amount_paise": 25000000,
+      "payment_date": "2026-10-31",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-50",
+      "notes": null,
+      "source_ref": "ll:cpay:50"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0050",
+      "amount_paise": 23000000,
+      "payment_date": "2026-10-06",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-51",
+      "notes": null,
+      "source_ref": "ll:cpay:51"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0051",
+      "amount_paise": 14500000,
+      "payment_date": "2026-10-11",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-52",
+      "notes": null,
+      "source_ref": "ll:cpay:52"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0052",
+      "amount_paise": 20000000,
+      "payment_date": "2026-10-27",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-53",
+      "notes": null,
+      "source_ref": "ll:cpay:53"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0053",
+      "amount_paise": 12500000,
+      "payment_date": "2026-10-31",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-54",
+      "notes": null,
+      "source_ref": "ll:cpay:54"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0054",
+      "amount_paise": 11500000,
+      "payment_date": "2026-10-27",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-55",
+      "notes": null,
+      "source_ref": "ll:cpay:55"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-2",
+      "invoice_number": "DPC/26/0056",
+      "amount_paise": 24500000,
+      "payment_date": "2026-11-05",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-56",
+      "notes": null,
+      "source_ref": "ll:cpay:56"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-3",
+      "invoice_number": "DPC/26/0057",
+      "amount_paise": 21500000,
+      "payment_date": "2026-11-10",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-57",
+      "notes": null,
+      "source_ref": "ll:cpay:57"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0058",
+      "amount_paise": 31000000,
+      "payment_date": "2026-11-26",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-58",
+      "notes": null,
+      "source_ref": "ll:cpay:58"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-5",
+      "invoice_number": "DPC/26/0059",
+      "amount_paise": 18000000,
+      "payment_date": "2026-11-29",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-59",
+      "notes": null,
+      "source_ref": "ll:cpay:59"
+    },
+    {
+      "direction": "RECEIVED",
+      "customer_ref": "LL-CUST-6",
+      "invoice_number": "DPC/26/0060",
+      "amount_paise": 14000000,
+      "payment_date": "2026-11-23",
+      "currency": "INR",
+      "method": "bank_transfer",
+      "reference": "LL-CPAY-60",
+      "notes": null,
+      "source_ref": "ll:cpay:60"
+    }
+  ],
+  "deliveries": [
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/001",
+      "promised_date": "2026-01-10",
+      "actual_date": "2026-01-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:1"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1007",
+      "promised_date": "2026-01-12",
+      "actual_date": "2026-01-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:2"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0001",
+      "promised_date": "2026-01-17",
+      "actual_date": "2026-01-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:3"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0001",
+      "promised_date": "2026-01-15",
+      "actual_date": "2026-01-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:4"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-001",
+      "promised_date": "2026-01-19",
+      "actual_date": "2026-01-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:5"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/001",
+      "promised_date": "2026-01-22",
+      "actual_date": "2026-01-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:6"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/002",
+      "promised_date": "2026-02-10",
+      "actual_date": "2026-02-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:7"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1014",
+      "promised_date": "2026-02-12",
+      "actual_date": "2026-02-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:8"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0002",
+      "promised_date": "2026-02-17",
+      "actual_date": "2026-02-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:9"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0002",
+      "promised_date": "2026-02-15",
+      "actual_date": "2026-02-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:10"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-002",
+      "promised_date": "2026-02-19",
+      "actual_date": "2026-02-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:11"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/002",
+      "promised_date": "2026-02-22",
+      "actual_date": "2026-02-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:12"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/003",
+      "promised_date": "2026-03-10",
+      "actual_date": "2026-03-11",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:13"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1021",
+      "promised_date": "2026-03-12",
+      "actual_date": "2026-03-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:14"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0003",
+      "promised_date": "2026-03-17",
+      "actual_date": "2026-03-18",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:15"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0003",
+      "promised_date": "2026-03-15",
+      "actual_date": "2026-03-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:16"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-003",
+      "promised_date": "2026-03-19",
+      "actual_date": "2026-03-20",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:17"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/003",
+      "promised_date": "2026-03-22",
+      "actual_date": "2026-03-28",
+      "status": "delayed",
+      "notes": "Raw-material shortage at supplier",
+      "source_ref": "ll:deliv:18"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/004",
+      "promised_date": "2026-04-10",
+      "actual_date": "2026-04-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:19"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1028",
+      "promised_date": "2026-04-12",
+      "actual_date": "2026-04-13",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:20"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0004",
+      "promised_date": "2026-04-17",
+      "actual_date": "2026-04-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:21"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0004",
+      "promised_date": "2026-04-15",
+      "actual_date": "2026-04-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:22"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-004",
+      "promised_date": "2026-04-19",
+      "actual_date": "2026-04-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:23"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/004",
+      "promised_date": "2026-04-22",
+      "actual_date": "2026-04-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:24"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/005",
+      "promised_date": "2026-05-10",
+      "actual_date": "2026-05-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:25"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1035",
+      "promised_date": "2026-05-12",
+      "actual_date": "2026-05-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:26"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0005",
+      "promised_date": "2026-05-17",
+      "actual_date": "2026-05-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:27"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0005",
+      "promised_date": "2026-05-15",
+      "actual_date": "2026-05-16",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:28"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-005",
+      "promised_date": "2026-05-19",
+      "actual_date": "2026-05-20",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:29"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/005",
+      "promised_date": "2026-05-22",
+      "actual_date": "2026-05-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:30"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/006",
+      "promised_date": "2026-06-10",
+      "actual_date": "2026-06-11",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:31"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1042",
+      "promised_date": "2026-06-12",
+      "actual_date": "2026-06-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:32"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0006",
+      "promised_date": "2026-06-17",
+      "actual_date": "2026-06-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:33"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0006",
+      "promised_date": "2026-06-15",
+      "actual_date": "2026-06-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:34"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-006",
+      "promised_date": "2026-06-19",
+      "actual_date": "2026-06-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:35"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/006",
+      "promised_date": "2026-06-22",
+      "actual_date": "2026-06-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:36"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/007",
+      "promised_date": "2026-07-10",
+      "actual_date": "2026-07-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:37"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1049",
+      "promised_date": "2026-07-12",
+      "actual_date": "2026-07-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:38"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0007",
+      "promised_date": "2026-07-17",
+      "actual_date": "2026-07-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:39"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0007",
+      "promised_date": "2026-07-15",
+      "actual_date": "2026-07-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:40"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-007",
+      "promised_date": "2026-07-19",
+      "actual_date": "2026-07-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:41"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/007",
+      "promised_date": "2026-07-22",
+      "actual_date": "2026-07-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:42"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/008",
+      "promised_date": "2026-08-10",
+      "actual_date": "2026-08-11",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:43"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1056",
+      "promised_date": "2026-08-01",
+      "actual_date": "2026-08-01",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:44"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0008",
+      "promised_date": "2026-08-17",
+      "actual_date": "2026-08-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:45"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0008",
+      "promised_date": "2026-08-15",
+      "actual_date": "2026-08-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:46"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-008",
+      "promised_date": "2026-08-19",
+      "actual_date": "2026-08-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:47"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/008",
+      "promised_date": "2026-08-22",
+      "actual_date": "2026-08-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:48"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/009",
+      "promised_date": "2026-09-10",
+      "actual_date": "2026-09-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:49"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1063",
+      "promised_date": "2026-09-12",
+      "actual_date": "2026-09-22",
+      "status": "delayed",
+      "notes": "Supplier held shipment pending clearance of overdue August invoice",
+      "source_ref": "ll:deliv:50"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0009",
+      "promised_date": "2026-09-17",
+      "actual_date": "2026-09-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:51"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0009",
+      "promised_date": "2026-09-15",
+      "actual_date": "2026-09-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:52"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-009",
+      "promised_date": "2026-09-19",
+      "actual_date": "2026-09-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:53"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/009",
+      "promised_date": "2026-09-22",
+      "actual_date": "2026-09-23",
+      "status": "delayed",
+      "notes": "Delayed by 1 day(s)",
+      "source_ref": "ll:deliv:54"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/010",
+      "promised_date": "2026-10-10",
+      "actual_date": "2026-10-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:55"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1070",
+      "promised_date": "2026-10-12",
+      "actual_date": "2026-10-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:56"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0010",
+      "promised_date": "2026-10-17",
+      "actual_date": "2026-10-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:57"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0010",
+      "promised_date": "2026-10-15",
+      "actual_date": "2026-10-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:58"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-010",
+      "promised_date": "2026-10-19",
+      "actual_date": "2026-10-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:59"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/010",
+      "promised_date": "2026-10-22",
+      "actual_date": "2026-11-03",
+      "status": "delayed",
+      "notes": "Supplier capacity issue; carbide inserts delayed",
+      "source_ref": "ll:deliv:60"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/011",
+      "promised_date": "2026-11-10",
+      "actual_date": "2026-11-10",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:61"
+    },
+    {
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1077",
+      "promised_date": "2026-11-12",
+      "actual_date": "2026-11-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:62"
+    },
+    {
+      "supplier_ref": "LL-SUP-3",
+      "invoice_number": "CL/2026/0011",
+      "promised_date": "2026-11-17",
+      "actual_date": "2026-11-17",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:63"
+    },
+    {
+      "supplier_ref": "LL-SUP-4",
+      "invoice_number": "NE/0011",
+      "promised_date": "2026-11-15",
+      "actual_date": "2026-11-15",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:64"
+    },
+    {
+      "supplier_ref": "LL-SUP-5",
+      "invoice_number": "KL-26-011",
+      "promised_date": "2026-11-19",
+      "actual_date": "2026-11-19",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:65"
+    },
+    {
+      "supplier_ref": "LL-SUP-6",
+      "invoice_number": "HTC/26/011",
+      "promised_date": "2026-11-22",
+      "actual_date": "2026-11-22",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:66"
+    },
+    {
+      "supplier_ref": "LL-SUP-1",
+      "invoice_number": "GPS/26/012",
+      "promised_date": "2026-12-12",
+      "actual_date": "2026-12-12",
+      "status": "delivered",
+      "notes": null,
+      "source_ref": "ll:deliv:67"
+    }
+  ],
+  "disputes": [
+    {
+      "invoice_number": "GPS/26/001",
+      "reason": "unapproved_fee: Supplier agreed fee was charged in error; credit note CN-114 issued and applied on February invoice",
+      "disputed_amount_paise": 295000,
+      "status": "RESOLVED_CREDIT",
+      "opened_at": "2026-01-22T09:00:00",
+      "resolution_note": "Supplier agreed fee was charged in error; credit note CN-114 issued and applied on February invoice",
+      "source_ref": "ll:dispute:1"
+    },
+    {
+      "invoice_number": "GPS/26/002",
+      "reason": "unapproved_fee: Supplier rejected, citing revised terms v2 emailed 5 Jan; owner never signed these terms. Paid under protest",
+      "disputed_amount_paise": 295000,
+      "status": "RESOLVED_REJECTED",
+      "opened_at": "2026-03-02T09:00:00",
+      "resolution_note": "Supplier rejected, citing revised terms v2 emailed 5 Jan; owner never signed these terms. Paid under protest",
+      "source_ref": "ll:dispute:2"
+    },
+    {
+      "invoice_number": "CL/2026/0006-A",
+      "reason": "duplicate_invoice: Supplier confirmed duplicate; Rs 18,000 adjusted against July invoice (GST portion refunded separately)",
+      "disputed_amount_paise": 2124000,
+      "status": "RESOLVED_CREDIT",
+      "opened_at": "2026-07-14T09:00:00",
+      "resolution_note": "Supplier confirmed duplicate; Rs 18,000 adjusted against July invoice (GST portion refunded separately)",
+      "source_ref": "ll:dispute:3"
+    },
+    {
+      "invoice_number": "VST-1049",
+      "reason": "rate_above_contract: Supplier cited price revision letter dated 28 Mar; owner says never accepted. Rs 15,000 goodwill credit; higher rate continued",
+      "disputed_amount_paise": 2596000,
+      "status": "RESOLVED_PARTIAL",
+      "opened_at": "2026-08-20T09:00:00",
+      "resolution_note": "Supplier cited price revision letter dated 28 Mar; owner says never accepted. Rs 15,000 goodwill credit; higher rate continued",
+      "source_ref": "ll:dispute:4"
+    }
+  ],
+  "events": [
+    {
+      "event_type": "CUSTOMER_PAYMENT_MISSED",
+      "title": "Sharma Traders invoice of Rs 4,80,000 not paid by due date 15 Aug",
+      "description": "Sharma Traders invoice of Rs 4,80,000 not paid by due date 15 Aug",
+      "occurred_at": "2026-08-15T09:00:00",
+      "amount_paise": 48000000,
+      "source_ref": "ll:event:1",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0037"
+    },
+    {
+      "event_type": "CASH_SHORTFALL",
+      "title": "Cash insufficient to pay Vizag Steel August invoice due 31 Aug while Sharma Traders Rs 4,80,000 outstanding",
+      "description": "Cash insufficient to pay Vizag Steel August invoice due 31 Aug while Sharma Traders Rs 4,80,000 outstanding",
+      "occurred_at": "2026-08-31T09:00:00",
+      "amount_paise": 75756000,
+      "source_ref": "ll:event:2",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1056"
+    },
+    {
+      "event_type": "SUPPLY_HOLD",
+      "title": "Vizag Steel put next shipment on hold pending clearance of overdue August invoice",
+      "description": "Vizag Steel put next shipment on hold pending clearance of overdue August invoice",
+      "occurred_at": "2026-09-06T09:00:00",
+      "amount_paise": null,
+      "source_ref": "ll:event:3",
+      "supplier_ref": "LL-SUP-2"
+    },
+    {
+      "event_type": "SUPPLIER_PAYMENT_LATE",
+      "title": "Vizag Steel August invoice paid 18 days late; Rs 4,200 late-payment interest charged",
+      "description": "Vizag Steel August invoice paid 18 days late; Rs 4,200 late-payment interest charged",
+      "occurred_at": "2026-09-18T09:00:00",
+      "amount_paise": 75756000,
+      "source_ref": "ll:event:4",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1056"
+    },
+    {
+      "event_type": "SUPPLIER_DELIVERY_DELAY",
+      "title": "Steel delivery arrived 10 days late (promised 12 Sep)",
+      "description": "Steel delivery arrived 10 days late (promised 12 Sep)",
+      "occurred_at": "2026-09-22T09:00:00",
+      "amount_paise": null,
+      "source_ref": "ll:event:5"
+    },
+    {
+      "event_type": "CUSTOMER_DELIVERY_LATE",
+      "title": "Anand Auto Works order delivered 7 days late; Rs 15,000 penalty",
+      "description": "Anand Auto Works order delivered 7 days late; Rs 15,000 penalty",
+      "occurred_at": "2026-10-03T09:00:00",
+      "amount_paise": 1500000,
+      "source_ref": "ll:event:6"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_MISSED",
+      "title": "Sharma Traders invoice of Rs 3,60,000 not paid by due date 15 Nov",
+      "description": "Sharma Traders invoice of Rs 3,60,000 not paid by due date 15 Nov",
+      "occurred_at": "2026-11-15T09:00:00",
+      "amount_paise": 36000000,
+      "source_ref": "ll:event:7",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0055"
+    },
+    {
+      "event_type": "CASH_SHORTFALL_FORECAST",
+      "title": "Forecast shortfall for Vizag Steel November invoice due 12 Dec",
+      "description": "Forecast shortfall for Vizag Steel November invoice due 12 Dec",
+      "occurred_at": "2026-11-17T09:00:00",
+      "amount_paise": 76700000,
+      "source_ref": "ll:event:8",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1077"
+    },
+    {
+      "event_type": "SUPPLIER_EXTENSION_AGREED",
+      "title": "Vizag Steel agreed to extend due date to 15 Dec",
+      "description": "Vizag Steel agreed to extend due date to 15 Dec",
+      "occurred_at": "2026-11-18T09:00:00",
+      "amount_paise": null,
+      "source_ref": "ll:event:9",
+      "supplier_ref": "LL-SUP-2"
+    },
+    {
+      "event_type": "SUPPLIER_PAYMENT_MADE",
+      "title": "Vizag Steel November invoice paid within extension; no hold",
+      "description": "Vizag Steel November invoice paid within extension; no hold",
+      "occurred_at": "2026-12-14T09:00:00",
+      "amount_paise": 76700000,
+      "source_ref": "ll:event:10",
+      "supplier_ref": "LL-SUP-2",
+      "invoice_number": "VST-1077"
+    },
+    {
+      "event_type": "SUPPLIER_DELIVERY_DELAY",
+      "title": "Carbide inserts arrived 12 days late (promised 22 Oct)",
+      "description": "Carbide inserts arrived 12 days late (promised 22 Oct)",
+      "occurred_at": "2026-11-03T09:00:00",
+      "amount_paise": null,
+      "source_ref": "ll:event:11"
+    },
+    {
+      "event_type": "CUSTOMER_DELIVERY_LATE",
+      "title": "Rao Engineering order delivered 5 days late; Rs 8,000 penalty",
+      "description": "Rao Engineering order delivered 5 days late; Rs 8,000 penalty",
+      "occurred_at": "2026-11-10T09:00:00",
+      "amount_paise": 800000,
+      "source_ref": "ll:event:12"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 16 days after due date",
+      "description": "Sharma Traders paid 16 days after due date",
+      "occurred_at": "2026-03-03T09:00:00",
+      "amount_paise": 27000000,
+      "source_ref": "ll:event:13",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0001"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 16 days after due date",
+      "description": "Bright Pumps paid 16 days after due date",
+      "occurred_at": "2026-02-27T09:00:00",
+      "amount_paise": 34000000,
+      "source_ref": "ll:event:14",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0004"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 26 days after due date",
+      "description": "Sharma Traders paid 26 days after due date",
+      "occurred_at": "2026-04-13T09:00:00",
+      "amount_paise": 24000000,
+      "source_ref": "ll:event:15",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0007"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 20 days after due date",
+      "description": "Bright Pumps paid 20 days after due date",
+      "occurred_at": "2026-04-03T09:00:00",
+      "amount_paise": 25500000,
+      "source_ref": "ll:event:16",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0010"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 20 days after due date",
+      "description": "Sharma Traders paid 20 days after due date",
+      "occurred_at": "2026-05-05T09:00:00",
+      "amount_paise": 33500000,
+      "source_ref": "ll:event:17",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0013"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 15 days after due date",
+      "description": "Bright Pumps paid 15 days after due date",
+      "occurred_at": "2026-04-26T09:00:00",
+      "amount_paise": 19500000,
+      "source_ref": "ll:event:18",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0016"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 27 days after due date",
+      "description": "Sharma Traders paid 27 days after due date",
+      "occurred_at": "2026-06-12T09:00:00",
+      "amount_paise": 30500000,
+      "source_ref": "ll:event:19",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0019"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 22 days after due date",
+      "description": "Sharma Traders paid 22 days after due date",
+      "occurred_at": "2026-07-07T09:00:00",
+      "amount_paise": 28500000,
+      "source_ref": "ll:event:20",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0025"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 21 days after due date",
+      "description": "Sharma Traders paid 21 days after due date",
+      "occurred_at": "2026-08-06T09:00:00",
+      "amount_paise": 25000000,
+      "source_ref": "ll:event:21",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0031"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 16 days after due date",
+      "description": "Bright Pumps paid 16 days after due date",
+      "occurred_at": "2026-08-27T09:00:00",
+      "amount_paise": 33500000,
+      "source_ref": "ll:event:22",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0040"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 26 days after due date",
+      "description": "Sharma Traders paid 26 days after due date",
+      "occurred_at": "2026-10-11T09:00:00",
+      "amount_paise": 38500000,
+      "source_ref": "ll:event:23",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0043"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Sharma Traders paid 15 days after due date",
+      "description": "Sharma Traders paid 15 days after due date",
+      "occurred_at": "2026-10-31T09:00:00",
+      "amount_paise": 25000000,
+      "source_ref": "ll:event:24",
+      "customer_ref": "LL-CUST-1",
+      "invoice_number": "DPC/26/0049"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 15 days after due date",
+      "description": "Bright Pumps paid 15 days after due date",
+      "occurred_at": "2026-10-27T09:00:00",
+      "amount_paise": 20000000,
+      "source_ref": "ll:event:25",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0052"
+    },
+    {
+      "event_type": "CUSTOMER_PAYMENT_LATE",
+      "title": "Bright Pumps paid 15 days after due date",
+      "description": "Bright Pumps paid 15 days after due date",
+      "occurred_at": "2026-11-26T09:00:00",
+      "amount_paise": 31000000,
+      "source_ref": "ll:event:26",
+      "customer_ref": "LL-CUST-4",
+      "invoice_number": "DPC/26/0058"
+    }
+  ]
+}
