@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wasool — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body class="login-body">
+  <div class="login-shell">
+    <div class="login-panel">
+      <div class="login-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 7.5C4 5.567 5.567 4 7.5 4h9C18.433 4 20 5.567 20 7.5v9c0 1.933-1.567 3.5-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9Z" fill="#1f6a5a" fill-opacity=".12" stroke="#1f6a5a" stroke-width="1.4"/><path d="M8 12.25 10.2 14.5 16 8.75" stroke="#1f6a5a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="brand-name">Wasool</span>
+      </div>
+      <div class="login-copy">
+        <p class="eyebrow">Financial intelligence for business operations</p>
+        <h1>See what your numbers are trying to tell you.</h1>
+        <p class="muted">Track receivables, supplier charges, payment behavior, and connected financial events in one place.</p>
+      </div>
+      <div class="login-points">
+        <div class="login-point"><span class="dot"></span><span>Monitor overdue receivables and customer commitments</span></div>
+        <div class="login-point"><span class="dot"></span><span>Spot repeated supplier charges with evidence</span></div>
+        <div class="login-point"><span class="dot"></span><span>Follow financial events across customers and suppliers</span></div>
+      </div>
+    </div>
+    <div class="login-card-wrap">
+      <div class="login-card card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in to Wasool</h2>
+            <p class="muted small">Use your business account to continue.</p>
+          </div>
+        </div>
+        <form id="login-form" class="form" novalidate>
+          <div id="login-error" class="alert alert-error" role="alert" aria-live="polite" style="display:none;"></div>
+          <label class="field">
+            <span class="label">Email address</span>
+            <input id="email" name="email" type="email" class="input" autocomplete="username" placeholder="you@company.com" required>
+          </label>
+          <label class="field">
+            <span class="label-row"><span class="label">Password</span><button type="button" class="text-btn" id="toggle-password" aria-controls="password">Show</button></span>
+            <input id="password" name="password" type="password" class="input" autocomplete="current-password" placeholder="Enter your password" required>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+            <span class="btn-label">Sign in</span>
+            <span class="spinner" aria-hidden="true" style="display:none;"></span>
+          </button>
+        </form>
+        <p class="login-foot muted small">Protected business workspace. Session is secured by your server-side sign-in.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/static/js/auth.js"></script>
+</body>
+</html>
