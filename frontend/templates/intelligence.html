@@ -81,14 +81,17 @@
           </div>
           <div id="page-error" class="alert alert-error" style="display:none;"></div>
 
-          <div class="intelligence-layout">
+          <div class="intelligence-layout" id="intelligence-layout">
             <div class="panel chat-panel">
               <div class="panel-header">
                 <div>
                   <h2>Ask Wasool</h2>
                   <p>Evidence-backed answers from structured records and business memory.</p>
                 </div>
-                <button class="text-btn" id="clear-chat-btn" type="button">Clear chat</button>
+                <div class="section-actions">
+                  <button class="text-btn" id="evidence-toggle" type="button" aria-expanded="false" aria-controls="evidence-panel-wrap">Evidence & context ▾</button>
+                  <button class="text-btn" id="clear-chat-btn" type="button">Clear chat</button>
+                </div>
               </div>
               <div class="chat-messages" id="chat-messages" aria-live="polite">
                 <div class="chat-empty" id="chat-empty">
@@ -122,9 +125,10 @@
               </div>
             </div>
 
-            <div class="panel evidence-panel">
+            <div class="panel evidence-panel" id="evidence-panel-wrap">
               <div class="panel-header">
                 <div><h2>Evidence & context</h2><p>Records and memory signals used for the latest answer.</p></div>
+                <button class="text-btn" id="evidence-close" type="button">Close ✕</button>
               </div>
               <div class="panel-body" id="evidence-panel">
                 <div class="empty"><p class="empty-title">No evidence yet</p><p>Ask a question and Wasool will show supporting records here.</p></div>

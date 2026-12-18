@@ -201,11 +201,32 @@ function renderRecentActivity(summary, invoices, filter = 'all') {
     .join('');
 }
 
+function wireAiCollapse() {
+  const dashboardEl = document.querySelector('.bento-dashboard');
+  const launcher = document.getElementById('ai-launcher');
+  const collapseBtn = document.getElementById('dash-ai-collapse');
+  const AI_KEY = 'wasool-ai-open';
+
+  const setOpen = (open) => {
+    dashboardEl?.classList.toggle('ai-collapsed', !open);
+    launcher?.classList.toggle('visible', !open);
+    try { localStorage.setItem(AI_KEY, open ? '1' : '0'); } catch {}
+  };
+
+  let saved = null;
+  try { saved = localStorage.getItem(AI_KEY); } catch {}
+  setOpen(saved === '1');
+
+  launcher?.addEventListener('click', () => setOpen(true));
+  collapseBtn?.addEventListener('click', () => setOpen(false));
+}
+
 async function wireInlineAssistant() {
   const pill = document.getElementById('dash-ai-pill');
   const input = document.getElementById('dash-ai-input');
   const sendBtn = document.getElementById('dash-ai-send');
   const replyEl = document.getElementById('dash-ai-reply');
+  const chipsWrap = document.getElementById('dash-ai-chips');
   const chips = document.querySelectorAll('#dash-ai-chips .ai-chip');
 
   try {
@@ -225,6 +246,7 @@ async function wireInlineAssistant() {
   const ask = async (text) => {
     const msg = String(text || '').trim();
     if (!msg) return;
+    if (chipsWrap) chipsWrap.style.display = 'none';
     if (replyEl) {
       replyEl.classList.add('open');
       replyEl.innerHTML = '<span class="muted">Wasool is checking your financial records…</span>';
@@ -355,4 +377,5 @@ async function load() {
 }
 
 load();
+wireAiCollapse();
 wireInlineAssistant();

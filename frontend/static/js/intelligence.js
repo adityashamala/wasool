@@ -11,6 +11,10 @@ const clearBtn = document.getElementById('clear-chat-btn');
 const chatErrorEl = document.getElementById('chat-error');
 const evidenceEl = document.getElementById('evidence-panel');
 const statusNoteEl = document.getElementById('chat-status-note');
+const suggestionsEl = document.getElementById('suggested-questions');
+const layoutEl = document.getElementById('intelligence-layout');
+const evidenceToggleBtn = document.getElementById('evidence-toggle');
+const evidenceCloseBtn = document.getElementById('evidence-close');
 
 let busy = false;
 let messages = [];
@@ -170,6 +174,7 @@ async function sendMessage(text) {
     .slice(-6)
     .map((m) => ({ role: m.role, content: String(m.text || '').slice(0, 1500) }))
     .filter((m) => m.content);
+  if (suggestionsEl) suggestionsEl.style.display = 'none';
   messages.push({ role: 'user', text: message });
   messages.push({ role: 'typing' });
   renderMessages();
@@ -225,7 +230,17 @@ async function syncMemory() {
   }
 }
 
+function setEvidenceOpen(open) {
+  layoutEl?.classList.toggle('evidence-open', open);
+  evidenceToggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (evidenceToggleBtn) evidenceToggleBtn.textContent = open ? 'Evidence & context ▴' : 'Evidence & context ▾';
+}
+
 function wire() {
+  evidenceToggleBtn?.addEventListener('click', () => {
+    setEvidenceOpen(!layoutEl?.classList.contains('evidence-open'));
+  });
+  evidenceCloseBtn?.addEventListener('click', () => setEvidenceOpen(false));
   sendBtn?.addEventListener('click', () => {
     const v = inputEl?.value || '';
     if (inputEl) inputEl.value = '';
@@ -251,6 +266,7 @@ function wire() {
   clearBtn?.addEventListener('click', () => {
     messages = [];
     showChatError(null);
+    if (suggestionsEl) suggestionsEl.style.display = '';
     renderEvidence([], []);
     renderMessages();
   });
@@ -259,6 +275,7 @@ function wire() {
 
 async function main() {
   await requireAuth();
+  setEvidenceOpen(false);
   wire();
   renderMessages();
   renderEvidence([], []);
