@@ -349,8 +349,8 @@ class WasoolAgentService:
             plan.append(("get_repeated_supplier_charges", {}))
         if "supplier b" in m:
             plan.append(("get_supplier_financial_history", {"supplier_name": "Supplier B"}))
-        if "customer a" in m:
-            plan.append(("get_customer_payment_history", {"customer_name": "Customer A"}))
+        if "sharma traders" in m:
+            plan.append(("get_customer_payment_history", {"customer_name": "Sharma Traders"}))
         if any(k in m for k in ["customer delay", "delaying", "late payment", "overdue customer", "which customers"]):
             # get dashboard for overdue customers then histories for top matches
             if ("get_dashboard_summary", {}) not in plan:
