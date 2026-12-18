@@ -17,7 +17,7 @@ def _sqlite_url(database_url: str) -> bool:
 
 def create_db_engine(database_url: str | None = None) -> Engine:
     settings_url = database_url or get_settings().database_url
-    connect_args = {"check_same_thread": False} if _sqlite_url(settings_url) else {}
+    connect_args = {"check_same_thread": False, "timeout": 30} if _sqlite_url(settings_url) else {}
     engine = create_engine(settings_url, connect_args=connect_args, future=True)
 
     if _sqlite_url(settings_url):
@@ -26,6 +26,9 @@ def create_db_engine(database_url: str | None = None) -> Engine:
         def _set_sqlite_pragma(dbapi_connection, _connection_record):  # type: ignore[no-untyped-def]
             cursor = dbapi_connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON")
+            cursor.execute("PRAGMA busy_timeout=30000")
+            if settings_url != "sqlite:///:memory:":
+                cursor.execute("PRAGMA journal_mode=WAL")
             cursor.close()
 
     return engine

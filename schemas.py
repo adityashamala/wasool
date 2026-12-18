@@ -217,6 +217,7 @@ class DeliveryOutcomeCreate(BaseModel):
 
 class AgentChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    history: list[dict[str, str]] = Field(default_factory=list, max_length=12)
 
 
 class AgentEvidence(BaseModel):

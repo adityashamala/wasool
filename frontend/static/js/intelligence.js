@@ -165,12 +165,17 @@ async function sendMessage(text) {
   const message = String(text || '').trim();
   if (!message || busy) return;
   showChatError(null);
+  const history = messages
+    .filter((m) => m.role === 'user' || m.role === 'assistant')
+    .slice(-6)
+    .map((m) => ({ role: m.role, content: String(m.text || '').slice(0, 1500) }))
+    .filter((m) => m.content);
   messages.push({ role: 'user', text: message });
   messages.push({ role: 'typing' });
   renderMessages();
   setBusy(true);
   try {
-    const res = await post('/api/agent/chat', { message });
+    const res = await post('/api/agent/chat', { message, history });
     // remove typing
     messages = messages.filter((m) => m.role !== 'typing');
     const answer = res?.answer || 'No answer was returned.';
@@ -178,7 +183,7 @@ async function sendMessage(text) {
     if (Array.isArray(res?.tools_used) && res.tools_used.length) metaParts.push(`Tools: ${res.tools_used.join(', ')}`);
     if (Array.isArray(res?.memories_used) && res.memories_used.length) metaParts.push(`${res.memories_used.length} memory item(s)`);
     if (Array.isArray(res?.warnings) && res.warnings.length) metaParts.push('Warning');
-    messages.push({ role: 'assistant', html: formatAnswer(answer), meta: metaParts.join(' · ') || 'Evidence-backed response' });
+    messages.push({ role: 'assistant', text: answer, html: formatAnswer(answer), meta: metaParts.join(' · ') || 'Evidence-backed response' });
 
     if (Array.isArray(res?.warnings) && res.warnings.length) {
       const warn = res.warnings.join(' ');

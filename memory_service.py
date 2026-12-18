@@ -111,16 +111,27 @@ class HindsightMemoryService:
                     loop = None
 
                 if loop and loop.is_running():
-                    # In async contexts (FastAPI/TestClient), prefer the async close
-                    # coroutine on the active loop to avoid aiohttp loop mismatches.
                     if hasattr(client, "aclose"):
-                        loop.create_task(client.aclose())
+                        task = loop.create_task(client.aclose())
+                        task.add_done_callback(lambda t: t.exception() if not t.cancelled() else None)
                     else:
                         client.close()
                 else:
                     client.close()
             except Exception:
                 # Best-effort cleanup only; never break request/teardown paths.
+                pass
+
+    async def aclose(self) -> None:
+        client = self._client
+        self._client = None
+        if client is not None:
+            try:
+                if hasattr(client, "aclose"):
+                    await client.aclose()
+                else:
+                    client.close()
+            except Exception:
                 pass
 
     def ensure_bank(self, *, business_id: int, business_name: str | None = None) -> str:
@@ -208,12 +219,24 @@ class HindsightMemoryService:
             except Exception:
                 # if can't create (config/auth), propagate
                 pass
-        response = client.recall(
-            bank_id=bank_id,
-            query=query.strip()[:1000],
-            budget=budget,
-            max_tokens=max_tokens,
-        )
+        response = None
+        last_exc: Exception | None = None
+        for attempt in range(2):
+            try:
+                client = self._get_client()
+                response = client.recall(
+                    bank_id=bank_id,
+                    query=query.strip()[:1000],
+                    budget=budget,
+                    max_tokens=max_tokens,
+                )
+                break
+            except Exception as exc:
+                last_exc = exc
+                logger.warning("Hindsight recall attempt %d failed (%s); %s", attempt + 1, type(exc).__name__, "retrying with fresh client" if attempt == 0 else "giving up")
+                self._client = None
+        if response is None and last_exc is not None:
+            raise last_exc
         return {
             "available": True,
             "bank_id": bank_id,
@@ -222,16 +245,73 @@ class HindsightMemoryService:
         }
 
     def retain_document(self, *, business_id: int, business_name: str | None, document_id: str, content: str, context: str, timestamp: datetime | None, metadata: dict[str, str]) -> None:
-        bank_id = self.ensure_bank(business_id=business_id, business_name=business_name)
-        client = self._get_client()
-        client.retain(
-            bank_id=bank_id,
-            content=content,
-            context=context[:256],
-            document_id=document_id,
-            timestamp=timestamp,
-            metadata={k: str(v)[:200] for k, v in metadata.items() if v is not None},
+        last_exc: Exception | None = None
+        for attempt in range(2):
+            try:
+                bank_id = self.ensure_bank(business_id=business_id, business_name=business_name)
+                client = self._get_client()
+                client.retain(
+                    bank_id=bank_id,
+                    content=content,
+                    context=context[:256],
+                    document_id=document_id,
+                    timestamp=timestamp,
+                    metadata={k: str(v)[:200] for k, v in metadata.items() if v is not None},
+                )
+                return
+            except Exception as exc:
+                last_exc = exc
+                logger.warning("Hindsight retain attempt %d failed (%s)", attempt + 1, type(exc).__name__)
+                self._client = None
+        if last_exc is not None:
+            raise last_exc
+
+    def retain_user_note(self, *, business_id: int, business_name: str | None, note: str, entity_name: str | None = None) -> str:
+        clean_note = (note or "").strip()
+        if not clean_note:
+            raise ValueError("Note content cannot be empty")
+        ts = utcnow()
+        doc_key = f"{business_id}:{clean_note}:{entity_name or ''}"
+        doc_id = f"user_note:{hashlib.sha1(doc_key.encode('utf-8')).hexdigest()[:16]}"
+        who = f" Regarding: {entity_name.strip()}." if entity_name and entity_name.strip() else ""
+        content = (
+            f"[USER NOTE] Business {business_name or f'Business {business_id}'} (ID {business_id}) "
+            f"recorded on {_dt(ts)}.{who} Note: {clean_note}"
         )
+        self.retain_document(
+            business_id=business_id,
+            business_name=business_name,
+            document_id=doc_id,
+            content=content,
+            context="user_business_note",
+            timestamp=ts,
+            metadata={"source_type": "user_note", "entity": (entity_name or "")[:100]},
+        )
+        return doc_id
+
+    def retain_chat_interaction(self, *, business_id: int, business_name: str | None, user_message: str, assistant_answer: str) -> str | None:
+        if not self.configured:
+            return None
+        u = (user_message or "").strip()
+        a = (assistant_answer or "").strip()
+        if not u or not a:
+            return None
+        ts = utcnow()
+        doc_id = f"chat:{hashlib.sha1(f'{business_id}:{ts.isoformat()}:{u}'.encode('utf-8')).hexdigest()[:16]}"
+        content = (
+            f"[CONVERSATION MEMORY] Business {business_name or f'Business {business_id}'} (ID {business_id}) "
+            f"on {_dt(ts)}. User asked/shared: {u[:800]} | Wasool answered: {a[:1200]}"
+        )
+        self.retain_document(
+            business_id=business_id,
+            business_name=business_name,
+            document_id=doc_id,
+            content=content,
+            context="agent_conversation",
+            timestamp=ts,
+            metadata={"source_type": "agent_conversation"},
+        )
+        return doc_id
 
     # ------------------------ content builders ------------------------
 

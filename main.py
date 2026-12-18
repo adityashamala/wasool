@@ -85,10 +85,12 @@ async def lifespan(_app: FastAPI):
     _app.state.rate_limiter = SlidingWindowRateLimiter()
     yield
     # best-effort cleanup
-    try:
-        _app.state.memory_service.close()
-    except Exception:
-        pass
+    for svc_mem in (_app.state.memory_service, getattr(_app.state.agent_service, "memory", None)):
+        if svc_mem is not None:
+            try:
+                await svc_mem.aclose()
+            except Exception:
+                pass
 
 
 app = FastAPI(title="Wasool API", version="0.4.0", lifespan=lifespan)
@@ -614,6 +616,7 @@ def api_agent_chat(
             business_id=current_user.business_id,
             business_name=biz.name if biz else None,
             message=payload.message,
+            history=payload.history,
         )
         record_audit_event(
             db,
